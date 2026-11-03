@@ -1,15 +1,18 @@
 <!doctype html>
 <!--
-  TipLog · tiplog.at/preorder — Founding-Vorbestellung (Premium für immer)
+  TipLog · tiplog.at/preorder — Launch-Liste + Founding (Premium für immer)
   ──────────────────────────────────────────────────────────────────────────
   ▸ Datei als  preorder.html  ins Root vom Repo  tiplog-web  legen → tiplog.at/preorder
-  ▸ Design = App (Papier-Look #f2f1eb, Lila #6C5CE7, Figtree + DM Mono, Bon-Ticket
-    wie Onboarding/Visitenkarte). Dark Mode folgt dem System (Farben wie App-Dark).
-  ▸ ALLES EINSTELLBARE steht im Block  CONFIG  unten im <script> (Preis, Plätze,
-    Stripe-Link, TestFlight-Link). Im HTML selbst muss nichts geändert werden.
+  ▸ Design = App (Papier-Look, Lila #6C5CE7, Figtree + DM Mono, Bon-Ticket wie
+    Onboarding/Visitenkarte). Dark Mode folgt dem System (Farben wie App-Dark).
+  ▸ Zuerst: die Launch-Liste (E-Mail → eine Mail zum Launch). Daneben: Founding,
+    50 € einmalig für die ersten 100. Ohne Countdown — bewusst (siehe Chat vom 03.11.).
+  ▸ Das Formular schreibt direkt in die Supabase-Tabelle  waitlist  (anon, nur INSERT).
+    Vorher einmal  waitlist.sql  im Supabase-SQL-Editor ausführen, sonst meldet die
+    Seite „gerade nicht erreichbar" und bietet die Mail-Adresse an.
+  ▸ ALLES EINSTELLBARE steht im Block  CONFIG  unten im <script>.
   ▸ ZUM VERKAUFSSTART:  1) STRIPE_LINK eintragen  2) "noindex" unten entfernen
     3) in get.html die Weiche auf "/preorder" stellen (QR der Visitenkarten).
-  ▸ Solange STRIPE_LINK leer ist, läuft die Seite im Warteliste-Modus (Button = Mail).
 -->
 <html lang="de">
 <head>
@@ -18,11 +21,11 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#f2f1eb" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#17161a" media="(prefers-color-scheme: dark)">
-<title>TipLog Founding — Premium für immer, einmal zahlen</title>
-<meta name="description" content="100 Founding-Plätze vor dem App-Store-Launch: TipLog Premium auf Lebenszeit für einmalig 49,99 € — kein Abo. Der Trinkgeld- & Schicht-Tracker für Kellner:innen.">
+<title>TipLog — Beim Launch dabei sein</title>
+<meta name="description" content="Trag dich ein und erfahr als Erste:r, wenn TipLog im App Store ist. Für die ersten 100: Premium für immer, 50 € einmalig. Der Trinkgeld- & Schicht-Tracker für Kellner:innen.">
 <link rel="canonical" href="https://tiplog.at/preorder">
-<meta property="og:title" content="TipLog Founding — Premium für immer">
-<meta property="og:description" content="100 Plätze. Einmal 49,99 €, kein Abo. Premium in App und Web, für immer.">
+<meta property="og:title" content="TipLog — Beim Launch dabei sein">
+<meta property="og:description" content="Eine Mail, wenn TipLog startet. Für die ersten 100: Premium für immer, 50 € einmalig.">
 <meta property="og:url" content="https://tiplog.at/preorder">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_AT">
@@ -51,7 +54,7 @@
     --green:#1f8a5f; --red:#c0392b;
     --hero-bg:#f9f8f3; --hero-edge:rgba(162,155,254,.22);
     --on-accent:#fff; --chrome-bg:rgba(242,241,235,.90);
-    --knob:#fff;
+    --ink-btn:#2b2438; --on-ink:#f2f1eb;
     --bon-band:#241b2f; --bon-band-2:#342650; --bon-paper:#f2f1eb; --bon-ink:#2b2438; --bon-muted:#57516b; --bon-ok:#2f9e73;
     --shadow-card:0 1px 2px rgba(33,31,26,.04);
     --r:18px;
@@ -66,92 +69,131 @@
       --green:#9fd6b0; --red:#e0887c;
       --hero-bg:#201f24; --hero-edge:#2b2a30;
       --on-accent:#faf9f6; --chrome-bg:rgba(23,22,26,.92);
-      --knob:#ece9e2;
+      --ink-btn:#ece9e2; --on-ink:#17161a;
       --shadow-card:none;
     }
   }
 
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
   html{scroll-behavior:smooth;}
-  body{
-    background:var(--bg); color:var(--text);
-    font-family:'Figtree',system-ui,sans-serif; line-height:1.5;
-    -webkit-font-smoothing:antialiased; overflow-x:hidden;
-  }
+  body{background:var(--bg);color:var(--text);font-family:'Figtree',system-ui,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
   a{color:inherit;text-decoration:none;}
+  b,strong{font-weight:700;}
   .mono{font-family:'DM Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums;}
-  .wrap{max-width:620px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right));}
   :focus-visible{outline:2px solid var(--accent-l);outline-offset:3px;border-radius:6px;}
+  .wrap{max-width:var(--maxw,620px);margin:0 auto;padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right));}
 
   /* ===== Topbar (wie App .topbar) ===== */
-  .topbar{
-    position:sticky;top:0;z-index:50;
-    background:var(--chrome-bg);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
-    border-bottom:1px solid var(--border);
-    padding-top:env(safe-area-inset-top,0px);
-  }
-  .topbar-inner{height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px;}
+  .topbar{position:sticky;top:0;z-index:50;background:var(--chrome-bg);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-bottom:1px solid var(--border);padding-top:env(safe-area-inset-top,0px);}
+  .topbar-inner{height:58px;display:flex;align-items:center;justify-content:space-between;gap:12px;}
   .brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:900;letter-spacing:-.5px;color:var(--accent-l);}
-  .logo{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#a29bfe);display:grid;place-items:center;flex:none;box-shadow:0 4px 14px rgba(108,92,231,.30);}
-  .top-link{font-size:13px;font-weight:700;color:var(--text2);padding:8px 12px;border:1px solid var(--border2);border-radius:10px;background:transparent;white-space:nowrap;}
-  .top-link:hover{color:var(--text);}
+  .logo{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#a29bfe);display:grid;place-items:center;flex:none;}
 
-  /* ===== Hero ===== */
-  .hero{padding:34px 0 10px;}
-  .eyebrow{font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--accent-l);display:flex;align-items:center;gap:6px;}
-  .eyebrow::before{content:'';width:16px;height:2px;background:var(--accent-l);border-radius:2px;display:block;}
-  h1{font-size:clamp(32px,8.5vw,44px);line-height:1.04;font-weight:900;letter-spacing:-1.2px;margin:14px 0 0;}
-  .lede{color:var(--text2);font-size:16.5px;margin:14px 0 0;max-width:34em;}
-  .lede b{color:var(--text);font-weight:700;}
-
-  /* Preis-Card = App .tip-hero */
-  .tip-hero{background:var(--hero-bg);border:1px solid var(--hero-edge);border-radius:22px;padding:20px;position:relative;overflow:hidden;margin-top:22px;box-shadow:var(--shadow-card);}
-  .tip-hero::before{content:'';position:absolute;top:-50px;right:-50px;width:160px;height:160px;background:radial-gradient(circle,rgba(162,155,254,.22) 0%,transparent 70%);pointer-events:none;}
-  .tip-hero::after{content:'';position:absolute;bottom:-40px;left:10px;width:130px;height:130px;background:radial-gradient(circle,rgba(0,245,212,.10) 0%,transparent 70%);pointer-events:none;}
-  @media (prefers-color-scheme: dark){ .tip-hero::before,.tip-hero::after{display:none;} }
-  .tip-hero > *{position:relative;}
-  .tip-hero-eyebrow{font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--accent-l);display:flex;align-items:center;gap:6px;margin-bottom:8px;}
-  .tip-hero-eyebrow::before{content:'';width:16px;height:2px;background:var(--accent-l);border-radius:2px;display:block;}
-  .tip-hero-main{display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap;}
-  .tip-hero-amount{font-family:'DM Mono',monospace;font-variant-numeric:tabular-nums;font-size:50px;font-weight:500;letter-spacing:-2px;line-height:1;color:var(--text);}
-  .tip-hero-amount .komma{display:inline-block;margin:0 -.16em 0 -.14em;}
-  .tip-hero-unit{font-size:16px;color:var(--text2);font-weight:600;padding-bottom:6px;}
-  .tip-pct-badge{display:inline-flex;align-items:center;gap:5px;background:rgba(162,155,254,.12);border:1px solid rgba(162,155,254,.2);border-radius:20px;padding:4px 11px;font-size:11px;font-weight:700;color:var(--accent-l);margin-top:10px;}
-  .tip-hero-sub{font-size:12px;color:var(--text2);margin-top:6px;}
-
-  .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:16px;border:none;border-radius:14px;font-family:'Figtree',sans-serif;font-size:16px;font-weight:800;cursor:pointer;transition:transform .15s ease,box-shadow .2s ease,opacity .2s;}
+  /* ===== Buttons (wie App .form-submit / .job-btn) ===== */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 20px;border:1px solid transparent;border-radius:14px;font-family:'Figtree',sans-serif;font-size:15.5px;font-weight:800;cursor:pointer;line-height:1.2;transition:transform .15s ease,background .15s ease,border-color .15s ease,opacity .2s;white-space:nowrap;}
   .btn:active{transform:scale(.98);}
-  .btn-primary{background:var(--accent);color:var(--on-accent);box-shadow:0 6px 24px rgba(108,92,231,.35);margin-top:16px;}
-  .btn-primary:hover{box-shadow:0 10px 28px rgba(108,92,231,.42);}
-  .btn-primary.disabled{opacity:.55;pointer-events:none;box-shadow:none;}
-  .btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border2);font-weight:700;}
+  .btn-primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent);}
+  .btn-primary:hover{background:#5b4bd6;border-color:#5b4bd6;}
+  .btn-ink{background:var(--ink-btn);color:var(--on-ink);border-color:var(--ink-btn);}
+  .btn-ghost{background:transparent;color:var(--text);border-color:var(--border2);font-weight:700;}
   .btn-ghost:hover{background:var(--surface2);}
-  .btn-note{font-size:12px;color:var(--text3);text-align:center;margin-top:10px;line-height:1.5;}
+  .btn-sm{padding:9px 14px;font-size:13.5px;border-radius:11px;}
+  .btn-block{display:flex;width:100%;}
+  .btn.disabled,.btn[aria-disabled="true"]{opacity:.55;pointer-events:none;}
 
-  /* Plätze */
-  .spots{margin-top:16px;padding-top:14px;border-top:1px dashed var(--border);}
-  .spots-head{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;font-weight:700;color:var(--text2);gap:10px;}
-  .spots-head .n{font-family:'DM Mono',monospace;font-variant-numeric:tabular-nums;color:var(--text);}
-  .spots-bar{height:8px;border-radius:99px;background:var(--surface3);margin-top:8px;overflow:hidden;}
-  .spots-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--accent),#a29bfe);transition:width .9s cubic-bezier(.2,.7,.2,1);}
-  .spots.plain .spots-bar{display:none;}
-
-  .alt{margin-top:18px;text-align:center;font-size:13.5px;color:var(--text2);line-height:1.6;}
-  .alt a{color:var(--accent-l);font-weight:700;}
-  .alt .small{display:block;font-size:12px;color:var(--text3);}
-
-  /* ===== Sections ===== */
-  .section{padding:34px 0 0;}
-  .section-title{font-size:22px;font-weight:900;letter-spacing:-.5px;margin:0 0 6px;}
-  .section-sub{font-size:14px;color:var(--text2);margin-bottom:16px;line-height:1.55;}
-
-  /* Settings-Card-Liste (wie App .settings-card/.settings-row) */
+  /* ===== Bausteine ===== */
+  .eyebrow{font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--accent-l);display:flex;align-items:center;gap:6px;}
+  .eyebrow::before{content:'';width:16px;height:2px;background:var(--accent-l);border-radius:2px;display:block;flex:none;}
   .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow-card);}
   .row{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;border-bottom:1px solid var(--border);}
   .row:last-child{border-bottom:none;}
   .row-ico{width:30px;height:30px;border-radius:9px;background:var(--accent-soft);color:var(--accent-l);display:grid;place-items:center;flex:none;margin-top:1px;}
   .row-title{font-size:14.5px;font-weight:700;}
   .row-sub{font-size:12.5px;color:var(--text2);margin-top:2px;line-height:1.5;}
+  .section{padding:40px 0 0;}
+  .section-title{font-size:22px;font-weight:900;letter-spacing:-.5px;margin:0 0 6px;}
+  .section-sub{font-size:14px;color:var(--text2);margin-bottom:16px;line-height:1.55;max-width:46em;}
+  .badge{display:inline-flex;align-items:center;gap:5px;background:rgba(162,155,254,.12);border:1px solid rgba(162,155,254,.2);border-radius:20px;padding:4px 11px;font-size:11px;font-weight:700;color:var(--accent-l);}
+  .badge.ok{background:var(--accent-soft);}
+
+  /* FAQ (details/summary, App-Card-Optik) */
+  .faq{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow-card);}
+  .faq details{border-bottom:1px solid var(--border);}
+  .faq details:last-child{border-bottom:none;}
+  .faq summary{list-style:none;cursor:pointer;padding:15px 16px;font-size:14.5px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:14px;}
+  .faq summary::-webkit-details-marker{display:none;}
+  .faq summary .plus{flex:none;width:22px;height:22px;border-radius:7px;background:var(--accent-soft);color:var(--accent-l);display:grid;place-items:center;transition:transform .25s ease;}
+  .faq details[open] summary .plus{transform:rotate(45deg);}
+  .faq .ans{padding:0 16px 16px;font-size:13.5px;color:var(--text2);line-height:1.6;}
+  .faq .ans a{color:var(--accent-l);font-weight:700;}
+
+  /* Footer */
+  footer{margin-top:44px;padding:26px 0 calc(30px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--border);}
+  .foot-links{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;font-weight:600;color:var(--text2);}
+  .foot-links a:hover{color:var(--text);}
+  .foot-note{font-size:12px;color:var(--text3);margin-top:12px;}
+
+  @media (prefers-reduced-motion: reduce){ *{transition:none !important;animation:none !important;} html{scroll-behavior:auto;} }
+
+  /* ===== Hero + Formular ===== */
+  .hero{padding:34px 0 0;}
+  h1{font-size:clamp(32px,8.5vw,44px);line-height:1.04;font-weight:900;letter-spacing:-1.2px;margin:14px 0 0;}
+  .lede{color:var(--text2);font-size:16.5px;margin:14px 0 0;max-width:34em;}
+  .lede b{color:var(--text);}
+
+  .signup{background:var(--hero-bg);border:1px solid var(--hero-edge);border-radius:22px;padding:20px;margin-top:22px;box-shadow:var(--shadow-card);}
+  .form-label{font-size:10px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.6px;margin-bottom:7px;display:block;}
+  .form-input{width:100%;padding:14px 15px;background:var(--surface2);border:1px solid var(--border2);border-radius:13px;color:var(--text);font-family:'Figtree',sans-serif;font-size:17px;font-weight:700;outline:none;transition:border-color .2s;-webkit-appearance:none;}
+  .form-input:focus{border-color:var(--accent);}
+  .form-input::placeholder{color:var(--text3);font-weight:400;}
+  .form-input.err{border-color:var(--red);}
+  .check{display:flex;align-items:flex-start;gap:10px;margin-top:12px;font-size:13px;color:var(--text2);line-height:1.45;cursor:pointer;user-select:none;}
+  .check input{width:18px;height:18px;accent-color:var(--accent);margin:1px 0 0;flex:none;cursor:pointer;}
+  .check b{color:var(--text);}
+  .check i{font-style:normal;color:var(--text3);}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;}
+  .signup .btn{margin-top:14px;}
+  .btn-note{font-size:12px;color:var(--text3);text-align:center;margin-top:10px;line-height:1.5;}
+  .btn-note a{color:var(--text2);text-decoration:underline;text-underline-offset:2px;}
+  .form-err{display:none;margin-top:10px;background:rgba(192,57,43,.08);border:1px solid rgba(192,57,43,.25);border-radius:10px;padding:10px 12px;font-size:13px;font-weight:600;color:var(--red);line-height:1.45;}
+  .form-err.show{display:block;}
+  .form-err a{color:inherit;text-decoration:underline;}
+
+  /* Erfolg */
+  .done{display:none;text-align:center;padding:6px 0 2px;}
+  .signup.ok form{display:none;}
+  .signup.ok .done{display:block;}
+  .done-ico{width:52px;height:52px;border-radius:50%;background:var(--accent-soft);color:var(--accent-l);display:grid;place-items:center;margin:0 auto 12px;animation:pop .45s cubic-bezier(.2,.7,.2,1.2) both;}
+  @keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+  .done h3{font-size:19px;font-weight:900;letter-spacing:-.3px;}
+  .done p{font-size:13.5px;color:var(--text2);margin-top:6px;line-height:1.55;}
+  .done .fnd{display:none;margin-top:10px;white-space:normal;text-align:left;line-height:1.4;}
+  .done.fnd-on .fnd{display:inline-flex;}
+  .share{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;}
+  .share .btn{flex:1;}
+
+  .alt{margin-top:18px;text-align:center;font-size:13.5px;color:var(--text2);line-height:1.6;}
+  .alt a{color:var(--accent-l);font-weight:700;}
+  .alt .small{display:block;font-size:12px;color:var(--text3);}
+
+  /* ===== Founding-Card (wie App .tip-hero) ===== */
+  .tip-hero{background:var(--hero-bg);border:1px solid var(--hero-edge);border-radius:22px;padding:20px;position:relative;overflow:hidden;box-shadow:var(--shadow-card);}
+  .tip-hero-eyebrow{font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--accent-l);display:flex;align-items:center;gap:6px;margin-bottom:8px;}
+  .tip-hero-eyebrow::before{content:'';width:16px;height:2px;background:var(--accent-l);border-radius:2px;display:block;}
+  .tip-hero-main{display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap;}
+  .tip-hero-amount{font-family:'DM Mono',monospace;font-variant-numeric:tabular-nums;font-size:50px;font-weight:500;letter-spacing:-2px;line-height:1;color:var(--text);}
+  .tip-hero-amount .komma{display:inline-block;margin:0 -.16em 0 -.14em;}
+  .tip-hero-unit{font-size:16px;color:var(--text2);font-weight:600;padding-bottom:6px;}
+  .tip-hero-sub{font-size:12px;color:var(--text2);margin-top:6px;}
+  .tip-hero .btn{margin-top:16px;}
+  .spots{margin-top:16px;padding-top:14px;border-top:1px dashed var(--border);}
+  .spots-head{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;font-weight:700;color:var(--text2);gap:10px;}
+  .spots-head .n{font-family:'DM Mono',monospace;font-variant-numeric:tabular-nums;color:var(--text);}
+  .spots-bar{height:8px;border-radius:99px;background:var(--surface3);margin-top:8px;overflow:hidden;}
+  .spots-bar i{display:block;height:100%;width:0;border-radius:99px;background:var(--accent);transition:width .9s cubic-bezier(.2,.7,.2,1);}
+  .spots.plain .spots-bar{display:none;}
+  .or{display:flex;align-items:center;gap:12px;margin:26px 0 12px;color:var(--text3);font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;}
+  .or::before,.or::after{content:'';flex:1;height:1px;background:var(--border);}
 
   /* Schritte */
   .steps{display:grid;grid-template-columns:1fr;gap:10px;}
@@ -161,7 +203,7 @@
   .step p{font-size:13px;color:var(--text2);margin-top:3px;line-height:1.5;}
   @media (min-width:640px){ .steps{grid-template-columns:repeat(3,1fr);} .step{flex-direction:column;gap:12px;} }
 
-  /* Feature-Grid (wie App .stat-row/.stat-card) */
+  /* Feature-Grid */
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
   .feat{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:14px;box-shadow:var(--shadow-card);}
   .feat-ico{width:32px;height:32px;border-radius:10px;background:var(--accent-soft);color:var(--accent-l);display:grid;place-items:center;margin-bottom:10px;}
@@ -169,20 +211,12 @@
   .feat p{font-size:12px;color:var(--text2);margin-top:3px;line-height:1.5;}
   @media (max-width:380px){ .grid{grid-template-columns:1fr;} }
 
-  /* ===== Bon-Band (wie App-Onboarding #onboard / .ob-ticket) ===== */
-  .bon-band{
-    margin-top:34px;padding:38px 0 42px;
-    background:var(--bon-band);
-    background-image:radial-gradient(circle at 50% 0%,var(--bon-band-2),var(--bon-band) 62%);
-  }
+  /* ===== Bon-Band (wie App-Onboarding) ===== */
+  .bon-band{margin-top:40px;padding:38px 0 42px;background:var(--bon-band);background-image:radial-gradient(circle at 50% 0%,var(--bon-band-2),var(--bon-band) 62%);}
   .bon{width:100%;max-width:320px;margin:0 auto;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35));}
-  /* Zackenrand wie auf der Visitenkarte / get.html */
   .tooth{height:8px;background:conic-gradient(from -135deg at 50% 100%,var(--bon-paper) 90deg,#0000 0) 0 100% / 16px 8px repeat-x;}
   .tooth.unten{background:conic-gradient(from 45deg at 50% 0,var(--bon-paper) 90deg,#0000 0) 0 0 / 16px 8px repeat-x;}
-  .ob-ticket{
-    background:var(--bon-paper);color:var(--bon-ink);
-    padding:26px 24px 22px;text-align:center;
-  }
+  .ob-ticket{background:var(--bon-paper);color:var(--bon-ink);padding:26px 24px 22px;text-align:center;}
   .ob-brand{font-family:'DM Mono',monospace;font-size:9.5px;letter-spacing:3px;color:var(--bon-muted);margin-bottom:14px;}
   .ob-title{font-family:'Fraunces',serif;font-weight:600;font-style:italic;font-size:22px;letter-spacing:-.2px;margin-bottom:6px;}
   .ob-text{font-family:'DM Mono',monospace;font-size:12px;line-height:1.75;color:var(--bon-muted);}
@@ -196,27 +230,10 @@
   .ob-foot{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--bon-muted);margin-top:14px;text-transform:uppercase;}
   .bon-caption{text-align:center;color:rgba(242,241,235,.55);font-size:12px;margin-top:22px;font-family:'DM Mono',monospace;letter-spacing:.5px;}
 
-  /* ===== FAQ ===== */
-  .faq{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow-card);}
-  .faq details{border-bottom:1px solid var(--border);}
-  .faq details:last-child{border-bottom:none;}
-  .faq summary{list-style:none;cursor:pointer;padding:15px 16px;font-size:14.5px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:14px;}
-  .faq summary::-webkit-details-marker{display:none;}
-  .faq summary .plus{flex:none;width:22px;height:22px;border-radius:7px;background:var(--accent-soft);color:var(--accent-l);display:grid;place-items:center;transition:transform .25s ease;}
-  .faq details[open] summary .plus{transform:rotate(45deg);}
-  .faq .ans{padding:0 16px 16px;font-size:13.5px;color:var(--text2);line-height:1.6;}
-  .faq .ans a{color:var(--accent-l);font-weight:700;}
-
-  /* ===== Schluss-CTA + Footer ===== */
-  .cta-end{margin-top:34px;background:var(--surface);border:1px solid var(--hero-edge);border-radius:22px;padding:22px 20px;text-align:center;box-shadow:var(--shadow-card);}
+  /* Schluss */
+  .cta-end{margin-top:40px;background:var(--surface);border:1px solid var(--hero-edge);border-radius:22px;padding:22px 20px;text-align:center;box-shadow:var(--shadow-card);}
   .cta-end h2{font-size:21px;font-weight:900;letter-spacing:-.5px;}
-  .cta-end p{font-size:13.5px;color:var(--text2);margin-top:6px;}
-  footer{margin-top:34px;padding:26px 0 calc(30px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--border);}
-  .foot-links{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;font-weight:600;color:var(--text2);}
-  .foot-links a:hover{color:var(--text);}
-  .foot-note{font-size:12px;color:var(--text3);margin-top:12px;}
-
-  @media (prefers-reduced-motion: reduce){ *{transition:none !important;animation:none !important;} html{scroll-behavior:auto;} }
+  .cta-end p{font-size:13.5px;color:var(--text2);margin:6px 0 14px;}
 </style>
 </head>
 <body>
@@ -227,56 +244,78 @@
       <span class="logo" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M6 2v4a2 2 0 0 0 4 0V2M8 2v3M8 8v14M16 2c3 2 3 8 0 10v10" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       TipLog
     </a>
-    <a class="top-link" href="https://tiplog.at">Was ist TipLog?</a>
+    <a class="btn btn-ghost btn-sm" href="https://tiplog.at">Was ist TipLog?</a>
   </div>
 </header>
 
 <main>
-  <!-- ================= HERO ================= -->
-  <section class="hero">
+  <!-- ================= HERO + LAUNCH-LISTE ================= -->
+  <section class="hero" id="top">
     <div class="wrap">
-      <span class="eyebrow">Founding-Angebot · <span data-f="plaetze">100</span> Plätze</span>
-      <h1>Premium.<br>Einmal zahlen.<br>Für immer.</h1>
-      <p class="lede">TipLog zeigt dir, was du mit Trinkgeld wirklich verdienst — pro Schicht, pro Monat, pro Arbeitgeber. <b>Vor dem App-Store-Launch</b> gibt es <span data-f="plaetze">100</span> Founding-Plätze: Premium auf Lebenszeit, ohne Abo.</p>
+      <span class="eyebrow">TipLog · vor dem App-Store-Launch</span>
+      <h1>Sei dabei,<br>wenn TipLog startet.</h1>
+      <p class="lede">TipLog zeigt dir, was du mit Trinkgeld wirklich verdienst — pro Schicht, pro Monat, pro Arbeitgeber. Trag dich ein und du bekommst <b>eine E-Mail, sobald die App im App Store ist.</b> Kein Newsletter, kein Spam.</p>
 
-      <div class="tip-hero" id="preis-card">
-        <div class="tip-hero-eyebrow">Founding-Preis</div>
-        <div class="tip-hero-main">
-          <span class="tip-hero-amount" id="preis-hero">49<span class="komma">,</span>99</span>
-          <span class="tip-hero-unit">€ · einmalig</span>
+      <div class="signup" id="signup">
+        <form id="join" novalidate>
+          <label class="form-label" for="email">Deine E-Mail</label>
+          <input class="form-input" type="email" id="email" name="email" placeholder="name@beispiel.at" autocomplete="email" inputmode="email" spellcheck="false" required>
+          <label class="check" for="founding">
+            <input type="checkbox" id="founding" name="founding">
+            <span>Ich will einen der <b><span data-f="plaetze">100</span> Founding-Plätze</b> — Premium für immer, <span data-f="preis">50</span> € einmalig. <i>Unverbindlich vormerken.</i></span>
+          </label>
+          <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn btn-primary btn-block" type="submit" id="join-btn">Bescheid geben</button>
+          <div class="form-err" id="join-err"></div>
+          <p class="btn-note">Eine Mail zum Launch, sonst nichts. Austragen jederzeit. <a href="/datenschutz.html">Datenschutz</a></p>
+        </form>
+        <div class="done" id="done">
+          <div class="done-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h3>Du stehst auf der Liste.</h3>
+          <p>Wir melden uns, sobald TipLog im App Store ist.</p>
+          <span class="badge ok fnd"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Founding-Platz vorgemerkt — du bekommst den Link vor allen anderen</span>
+          <div class="share">
+            <a class="btn btn-ink btn-sm" id="share-wa" href="#" rel="noopener" target="_blank">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 20l1.3-4A8 8 0 1 1 8.2 19z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
+              Kolleg:innen Bescheid geben
+            </a>
+            <button class="btn btn-ghost btn-sm" id="share-copy" type="button">Link kopieren</button>
+          </div>
         </div>
-        <span class="tip-pct-badge">
-          <svg width="11" height="11" viewBox="0 0 24 24" fill="none"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span>statt <span data-f="abo">4,99</span> € / Monat im Abo</span>
-        </span>
-        <div class="tip-hero-sub">Gesamtpreis. Keine USt (Kleinunternehmerregelung).</div>
+      </div>
 
-        <a class="btn btn-primary" id="buy-btn" href="#" rel="noopener">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3l2.5 5.4 5.9.6-4.4 4 1.3 5.8L12 15.8 6.7 18.8 8 13l-4.4-4 5.9-.6z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
-          <span id="buy-txt">Founding-Platz sichern</span>
-        </a>
-        <p class="btn-note" id="buy-note">Sichere Zahlung über Stripe · Karte, Apple Pay, Google Pay · 14 Tage Rücktrittsrecht</p>
+      <p class="alt">Schon Beta-Tester:in? <a id="beta-link" href="https://app.tiplog.at" rel="noopener">Zur App →</a>
+        <span class="small">iPhone über TestFlight · Android &amp; PC als Web-App</span></p>
 
+      <!-- ================= FOUNDING ================= -->
+      <div class="or" aria-hidden="true">oder gleich dabei sein</div>
+      <div class="tip-hero" id="founding-card">
+        <div class="tip-hero-eyebrow">Founding · die ersten <span data-f="plaetze">100</span></div>
+        <div class="tip-hero-main">
+          <span class="tip-hero-amount" id="preis-hero">50</span>
+          <span class="tip-hero-unit">€ · einmalig, für immer</span>
+        </div>
+        <span class="badge"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Premium für immer — statt <span data-f="abo">4,99</span> € / Monat</span></span>
+        <div class="tip-hero-sub">Gilt bis zum App-Store-Launch oder bis die <span data-f="plaetze">100</span> Plätze weg sind — was zuerst kommt. Gesamtpreis, keine USt (Kleinunternehmerregelung).</div>
+        <a class="btn btn-ink btn-block" id="buy-btn" href="#signup" rel="noopener"><span id="buy-txt">Founding-Platz vormerken</span></a>
+        <p class="btn-note" id="buy-note">Verkauf startet in Kürze. Die Launch-Liste bekommt den Zahlungslink zuerst — in der Reihenfolge der Eintragung.</p>
         <div class="spots plain" id="spots">
           <div class="spots-head"><span id="spots-txt">Limitiert auf 100 Plätze</span><span class="n" id="spots-n"></span></div>
           <div class="spots-bar"><i id="spots-fill"></i></div>
         </div>
       </div>
-
-      <p class="alt">Erst mal gratis ausprobieren? <a id="beta-link" href="https://app.tiplog.at" rel="noopener">Beta laden →</a>
-        <span class="small">iPhone über TestFlight · Android &amp; PC als Web-App</span></p>
     </div>
   </section>
 
-  <!-- ================= DAS BEKOMMST DU ================= -->
+  <!-- ================= FOUNDING: DAS BEKOMMST DU ================= -->
   <section class="section">
     <div class="wrap">
-      <h2 class="section-title">Das bekommst du</h2>
+      <h2 class="section-title">Founding: Das bekommst du</h2>
       <p class="section-sub">Ein Kauf, ein Konto, alles drin.</p>
       <div class="card">
         <div class="row">
           <span class="row-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 2l2.2 4.6 5 .6-3.7 3.4 1 5L12 13.2 7.5 15.6l1-5L4.8 7.2l5-.6z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M8 21h8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></span>
-          <div><div class="row-title">Premium für immer</div><div class="row-sub">Kein Abo, keine Verlängerung, keine versteckten Kosten. Einmal <span data-f="preis">49,99</span> €, fertig.</div></div>
+          <div><div class="row-title">Premium für immer</div><div class="row-sub">Kein Abo, keine Verlängerung, keine versteckten Kosten. Einmal <span data-f="preis">50</span> €, fertig.</div></div>
         </div>
         <div class="row">
           <span class="row-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="6" y="2.5" width="12" height="19" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M10 18.5h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M2.5 9v6M21.5 9v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
@@ -288,7 +327,7 @@
         </div>
         <div class="row">
           <span class="row-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M13 2 4 14h7l-1 8 9-12h-7z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
-          <div><div class="row-title">Sofort loslegen</div><div class="row-sub">Die Beta ist offen: heute laden, Schicht eintragen, Monat auswerten. Mit dem Launch bleibt bei dir alles frei.</div></div>
+          <div><div class="row-title">Zuerst dran</div><div class="row-sub">Founding-Plätze gehen in der Reihenfolge der Launch-Liste raus. Wer früher drauf ist, ist früher dran.</div></div>
         </div>
         <div class="row">
           <span class="row-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.4" stroke="currentColor" stroke-width="1.8"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
@@ -302,19 +341,19 @@
   <section class="section">
     <div class="wrap">
       <h2 class="section-title">So läuft's</h2>
-      <p class="section-sub">Drei Schritte, keine Formulare.</p>
+      <p class="section-sub">Drei Schritte, keine Formulare — außer dem einen oben.</p>
       <div class="steps">
         <div class="step">
           <div class="step-num">01</div>
-          <div><h3>Platz sichern</h3><p>Bezahlen über Stripe — mit Karte, Apple Pay oder Google Pay. Du bekommst sofort eine Bestätigung per E-Mail.</p></div>
+          <div><h3>Eintragen</h3><p>E-Mail rein, fertig. Willst du einen Founding-Platz, hakst du das Kästchen an — unverbindlich.</p></div>
         </div>
         <div class="step">
           <div class="step-num">02</div>
-          <div><h3>Beta laden</h3><p>TipLog mit <b>derselben E-Mail</b> anlegen, mit der du bezahlt hast — oder dein bestehendes Konto nutzen.</p></div>
+          <div><h3>Mail bekommen</h3><p>Sobald es losgeht: eine E-Mail mit dem App-Store-Link. Founding-Vormerkungen bekommen den Zahlungslink zuerst.</p></div>
         </div>
         <div class="step">
           <div class="step-num">03</div>
-          <div><h3>Für immer Premium</h3><p>Wir verknüpfen deinen Kauf mit deinem Konto. Beim Launch bleibt bei dir alles frei — in App und Web.</p></div>
+          <div><h3>Loslegen</h3><p>App laden, Konto mit derselben E-Mail — Premium ist dann für immer auf deinem Konto, in App und Web.</p></div>
         </div>
       </div>
     </div>
@@ -330,11 +369,11 @@
         <div class="ob-title">Founding-Bon</div>
         <p class="ob-text">Einer von <span data-f="plaetze">100</span> Plätzen · gilt für immer</p>
         <hr class="ob-hr">
-        <div class="ob-line"><span class="k">Premium, lebenslang</span><span class="v"><span data-f="preis">49,99</span> €</span></div>
+        <div class="ob-line"><span class="k">Premium, lebenslang</span><span class="v"><span data-f="preis">50</span>,00 €</span></div>
         <div class="ob-line dim"><span class="k">Abo danach</span><span class="v">0,00 €</span></div>
         <div class="ob-line dim"><span class="k">Verlängerung</span><span class="v">keine</span></div>
         <hr class="ob-hr">
-        <div class="ob-line sum"><span class="k">GESAMT</span><span class="v"><span data-f="preis">49,99</span> €</span></div>
+        <div class="ob-line sum"><span class="k">GESAMT</span><span class="v"><span data-f="preis">50</span>,00 €</span></div>
         <p class="ob-text">Keine USt · Kleinunternehmer</p>
         <span class="ob-stamp">Premium · für immer</span>
         <div class="ob-foot">* * * Danke * * *</div>
@@ -386,12 +425,16 @@
       <p class="section-sub">Die kurzen Antworten. Für alles andere: <a href="mailto:info@tiplog.at" style="color:var(--accent-l);font-weight:700">info@tiplog.at</a></p>
       <div class="faq">
         <details>
-          <summary>Was heißt „für immer"?<span class="plus"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span></summary>
-          <div class="ans">Solange es TipLog gibt. Premium ist an dein TipLog-Konto gebunden — die E-Mail-Adresse, mit der du bezahlst. Kein Abo, keine Verlängerung, keine Nachzahlung, wenn die Preise später steigen.</div>
+          <summary>Was passiert nach dem Eintragen?<span class="plus"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span></summary>
+          <div class="ans">Du bekommst genau eine E-Mail: wenn TipLog im App Store ist. Hast du einen Founding-Platz vorgemerkt, kommt vorher der Zahlungslink — in der Reihenfolge der Eintragung. Austragen geht jederzeit per Mail an <a href="mailto:info@tiplog.at">info@tiplog.at</a>.</div>
         </details>
         <details>
-          <summary>Wie bekomme ich Premium nach dem Kauf?<span class="plus"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span></summary>
-          <div class="ans">Du legst in TipLog ein Konto mit derselben E-Mail an (oder hast schon eins). Wir verknüpfen den Kauf mit deinem Konto. Bis zum Launch ist die Beta für alle gratis — du nutzt also sofort alles; mit dem Launch bleibt bei dir alles frei. Andere E-Mail? Kurze Mail an <a href="mailto:info@tiplog.at">info@tiplog.at</a>, wir biegen das um.</div>
+          <summary>Was ist der Founding-Platz?<span class="plus"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span></summary>
+          <div class="ans">Einmal <span data-f="preis">50</span> € statt <span data-f="abo">4,99</span> € im Monat — und Premium gehört dir für immer. Es gibt genau <span data-f="plaetze">100</span> davon, und das Angebot endet mit dem App-Store-Launch. Danach gibt es Premium nur noch im Abo.</div>
+        </details>
+        <details>
+          <summary>Was heißt „für immer"?<span class="plus"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span></summary>
+          <div class="ans">Solange es TipLog gibt. Premium ist an dein TipLog-Konto gebunden — die E-Mail-Adresse, mit der du bezahlst. Kein Abo, keine Verlängerung, keine Nachzahlung, wenn die Preise später steigen.</div>
         </details>
         <details>
           <summary>Welche Funktionen sind Premium?<span class="plus"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span></summary>
@@ -417,10 +460,9 @@
   <section class="section" style="padding-top:0">
     <div class="wrap">
       <div class="cta-end">
-        <h2>Einer von <span data-f="plaetze">100</span>.</h2>
-        <p>Premium für immer, einmal <span data-f="preis">49,99</span> € — und du bist von Anfang an dabei.</p>
-        <a class="btn btn-primary" id="buy-btn-2" href="#" rel="noopener"><span id="buy-txt-2">Founding-Platz sichern</span></a>
-        <p class="btn-note" id="buy-note-2">Sichere Zahlung über Stripe · 14 Tage Rücktrittsrecht</p>
+        <h2>Eine Mail. Beim Launch.</h2>
+        <p>Trag dich ein — und wenn du willst, merk dir gleich einen der <span data-f="plaetze">100</span> Founding-Plätze vor.</p>
+        <a class="btn btn-primary btn-block" href="#signup" id="to-top">Zum Formular</a>
       </div>
     </div>
   </section>
@@ -442,14 +484,18 @@
 <script>
   // ── CONFIG ──────────────────────────────────────────────────────────────
   var CONFIG = {
-    STRIPE_LINK: "",                                           // Stripe Payment Link, z. B. "https://buy.stripe.com/…" — leer = Warteliste-Modus
-    PREIS:       "49,99",                                      // nur Anzeige; der verrechnete Preis steht in Stripe
-    ABO_PREIS:   "4,99",                                       // Vergleich „statt … €/Monat"
-    PLAETZE:     100,                                          // Founding-Plätze gesamt
-    VERGEBEN:    0,                                            // verkaufte Plätze — manuell pflegen (bis ein Webhook das macht)
-    TESTFLIGHT:  "https://testflight.apple.com/join/Pv9xr2w2", // Beta iPhone · zum Launch: App-Store-URL
-    WEB:         "https://app.tiplog.at",                      // Beta Android/PC
-    MAIL:        "info@tiplog.at"
+    SUPABASE_URL: "https://qqninfkcgtbxbvjanage.supabase.co",
+    SUPABASE_KEY: "sb_publishable_cZ8QsDMvRW4sFCUCWVOUvA_EbPvr4qC",   // öffentlicher Publishable Key (gleicher wie in der App)
+    STRIPE_LINK:  "",                                                 // Stripe Payment Link — leer = Vormerken über die Liste
+    PREIS:        "50",                                               // nur Anzeige; der verrechnete Preis steht in Stripe
+    ABO_PREIS:    "4,99",                                             // Vergleich „statt … €/Monat"
+    PLAETZE:      100,                                                // Founding-Plätze gesamt
+    VERGEBEN:     0,                                                  // verkaufte Plätze — manuell pflegen (bis ein Webhook das macht)
+    TESTFLIGHT:   "https://testflight.apple.com/join/Pv9xr2w2",       // Beta iPhone · zum Launch: App-Store-URL
+    WEB:          "https://app.tiplog.at",                            // Beta Android/PC
+    MAIL:         "info@tiplog.at",
+    SHARE_URL:    "https://tiplog.at/preorder",
+    SHARE_TEXT:   "Schau dir TipLog an — Trinkgeld & Schichten im Blick. Trag dich ein, dann bekommst du Bescheid zum Launch:"
   };
   // ────────────────────────────────────────────────────────────────────────
   (function(){
@@ -465,8 +511,7 @@
     $('beta-link').href=istIOS?CONFIG.TESTFLIGHT:CONFIG.WEB;
 
     // Plätze
-    var frei=Math.max(0,CONFIG.PLAETZE-CONFIG.VERGEBEN);
-    var ausverkauft=frei===0;
+    var frei=Math.max(0,CONFIG.PLAETZE-CONFIG.VERGEBEN), ausverkauft=frei===0;
     if(CONFIG.VERGEBEN>0){
       $('spots').classList.remove('plain');
       $('spots-txt').textContent=ausverkauft?'Alle Founding-Plätze vergeben':'Noch frei';
@@ -476,24 +521,73 @@
       $('spots-txt').textContent='Limitiert auf '+CONFIG.PLAETZE+' Plätze';
     }
 
-    // Kauf-Button (beide)
-    var btns=[[$('buy-btn'),$('buy-txt'),$('buy-note')],[$('buy-btn-2'),$('buy-txt-2'),$('buy-note-2')]];
-    var mailto='mailto:'+CONFIG.MAIL+'?subject='+encodeURIComponent('Founding-Platz TipLog')
-      +'&body='+encodeURIComponent('Hallo Oleg,\n\nich möchte einen Founding-Platz (Premium für immer, '+CONFIG.PREIS+' €).\nBitte gib mir Bescheid, sobald der Verkauf startet.\n\nMeine TipLog-E-Mail: ');
-    btns.forEach(function(b){
-      var a=b[0],t=b[1],n=b[2];
-      if(ausverkauft){
-        a.classList.add('disabled'); a.removeAttribute('href'); a.setAttribute('aria-disabled','true');
-        t.textContent='Alle Founding-Plätze vergeben';
-        n.textContent='Danke an alle Founding-Mitglieder. TipLog Premium gibt es nach dem Launch im Abo.';
-      }else if(CONFIG.STRIPE_LINK){
-        a.href=CONFIG.STRIPE_LINK;
-        t.textContent='Founding-Platz sichern · '+CONFIG.PREIS+' €';
-      }else{
-        a.href=mailto;
-        t.textContent='Auf die Warteliste';
-        n.textContent='Der Verkauf startet in Kürze. Trag dich ein — du bekommst als Erste:r Bescheid.';
-      }
+    // Founding-Button: Stripe-Link → Kauf; sonst → Checkbox setzen + zum Formular
+    var buy=$('buy-btn'), buyTxt=$('buy-txt'), buyNote=$('buy-note');
+    if(ausverkauft){
+      buy.classList.add('disabled'); buy.removeAttribute('href'); buy.setAttribute('aria-disabled','true');
+      buyTxt.textContent='Alle Founding-Plätze vergeben';
+      buyNote.textContent='Danke an alle Founding-Mitglieder. TipLog Premium gibt es nach dem Launch im Abo.';
+      $('founding').disabled=true; $('founding').parentNode.style.display='none';
+    }else if(CONFIG.STRIPE_LINK){
+      buy.href=CONFIG.STRIPE_LINK; buy.removeAttribute('id');
+      buyTxt.textContent='Founding-Platz sichern · '+CONFIG.PREIS+' €';
+      buyNote.textContent='Sichere Zahlung über Stripe · Karte, Apple Pay, Google Pay · 14 Tage Rücktrittsrecht';
+    }else{
+      buy.addEventListener('click',function(e){
+        e.preventDefault();
+        var box=$('signup');
+        if(box.classList.contains('ok')){            // schon auf der Liste → Founding nachträglich vormerken
+          var m=''; try{m=localStorage.getItem('tl_waitlist_email')||'';}catch(ex){}
+          if(m&&!$('done').classList.contains('fnd-on')){send(m,true).then(function(){done(m,true);}).catch(function(){});}
+          box.scrollIntoView({behavior:'smooth',block:'center'}); return;
+        }
+        $('founding').checked=true;
+        box.scrollIntoView({behavior:'smooth',block:'center'});
+        setTimeout(function(){$('email').focus();},450);
+      });
+    }
+
+    // Formular → Supabase (Tabelle waitlist, anon = nur INSERT; eindeutig pro E-Mail + Quelle)
+    var form=$('join'), btn=$('join-btn'), err=$('join-err'), email=$('email');
+    function showErr(html){err.innerHTML=html;err.classList.add('show');}
+    function send(v,founding){
+      return fetch(CONFIG.SUPABASE_URL+'/rest/v1/waitlist',{
+        method:'POST',
+        headers:{'apikey':CONFIG.SUPABASE_KEY,'Authorization':'Bearer '+CONFIG.SUPABASE_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},
+        body:JSON.stringify({email:v,source:founding?'founding':'launch',lang:(navigator.language||'').slice(0,5),page:'preorder'})
+      }).then(function(r){
+        if(r.status===201||r.status===409)return r;                    // 409 = steht schon drauf → trotzdem „fertig"
+        return r.text().then(function(t){throw new Error(r.status+' '+t);});
+      });
+    }
+    function done(v,founding){
+      var box=$('signup'); box.classList.add('ok');
+      if(founding)$('done').classList.add('fnd-on');
+      try{localStorage.setItem('tl_waitlist',founding?'founding':'launch');localStorage.setItem('tl_waitlist_email',v);}catch(e){}
+      box.scrollIntoView({behavior:'smooth',block:'center'});
+    }
+    try{var prev=localStorage.getItem('tl_waitlist');if(prev)done(localStorage.getItem('tl_waitlist_email')||'',prev==='founding');}catch(e){}
+
+    form.addEventListener('submit',function(e){
+      e.preventDefault(); err.classList.remove('show'); email.classList.remove('err');
+      var v=(email.value||'').trim().toLowerCase();
+      var founding=$('founding').checked&&!ausverkauft;
+      if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v)){email.classList.add('err');email.focus();showErr('Das schaut nicht nach einer E-Mail-Adresse aus.');return;}
+      if(form.website&&form.website.value){done(v,founding);return;} // Honeypot: Bots bekommen „Erfolg", landen aber nirgends
+      btn.disabled=true; var old=btn.textContent; btn.textContent='Moment …';
+      send(v,founding).then(function(){done(v,founding);}).catch(function(ex){
+        btn.disabled=false; btn.textContent=old;
+        showErr('Gerade nicht erreichbar. Schreib uns kurz: <a href="mailto:'+CONFIG.MAIL+'?subject='+encodeURIComponent('Launch-Liste TipLog')+'&body='+encodeURIComponent('Bitte trag mich ein: '+v+(founding?' (Founding-Platz vormerken)':''))+'">'+CONFIG.MAIL+'</a>');
+      });
+    });
+
+    // Teilen
+    var txt=CONFIG.SHARE_TEXT+' '+CONFIG.SHARE_URL;
+    $('share-wa').href='https://wa.me/?text='+encodeURIComponent(txt);
+    $('share-copy').addEventListener('click',function(){
+      var b=this;
+      if(navigator.share){navigator.share({title:'TipLog',text:CONFIG.SHARE_TEXT,url:CONFIG.SHARE_URL}).catch(function(){});return;}
+      if(navigator.clipboard){navigator.clipboard.writeText(CONFIG.SHARE_URL).then(function(){b.textContent='Kopiert ✓';setTimeout(function(){b.textContent='Link kopieren';},1800);});}
     });
   })();
 </script>
