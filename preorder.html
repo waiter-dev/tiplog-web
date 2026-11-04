@@ -150,10 +150,21 @@
   .form-input:focus{border-color:var(--accent);}
   .form-input::placeholder{color:var(--text3);font-weight:400;}
   .form-input.err{border-color:var(--red);}
-  .check{display:flex;align-items:flex-start;gap:10px;margin-top:12px;font-size:13px;color:var(--text2);line-height:1.45;cursor:pointer;user-select:none;}
-  .check input{width:18px;height:18px;accent-color:var(--accent);margin:1px 0 0;flex:none;cursor:pointer;}
-  .check b{color:var(--text);}
-  .check i{font-style:normal;color:var(--text3);}
+  /* Entweder/oder-Auswahl (wie App .cm-card / .cm-check) */
+  .opts{display:flex;flex-direction:column;gap:8px;margin-top:4px;}
+  .opt{position:relative;display:flex;gap:11px;align-items:flex-start;padding:12px 13px;border:1px solid var(--border2);border-radius:14px;background:var(--surface2);cursor:pointer;user-select:none;transition:border-color .15s,box-shadow .15s,background .15s;}
+  .opt.on{border-color:var(--accent-l);box-shadow:0 0 0 1px var(--accent-l);background:var(--surface);}
+  .opt input{position:absolute;opacity:0;width:1px;height:1px;margin:0;}
+  .opt:has(input:focus-visible){outline:2px solid var(--accent-l);outline-offset:3px;}
+  .opt-check{width:18px;height:18px;border-radius:50%;border:2px solid var(--border2);flex:none;margin-top:2px;transition:all .15s;}
+  .opt.on .opt-check{border-color:var(--accent-l);background:var(--accent-l);box-shadow:inset 0 0 0 3px var(--surface);}
+  .opt-body{flex:1;min-width:0;}
+  .opt-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;}
+  .opt-title{font-size:14px;font-weight:800;}
+  .opt-price{font-family:'DM Mono',monospace;font-variant-numeric:tabular-nums;font-size:14px;font-weight:500;white-space:nowrap;}
+  .opt-price small{font-family:'Figtree',sans-serif;font-size:11px;font-weight:600;color:var(--text2);margin-left:2px;}
+  .opt-sub{display:block;font-size:12px;color:var(--text2);line-height:1.45;margin-top:3px;}
+  .opt-sub i{font-style:normal;color:var(--text3);}
   .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;}
   .signup .btn{margin-top:14px;}
   .btn-note{font-size:12px;color:var(--text3);text-align:center;margin-top:10px;line-height:1.5;}
@@ -246,10 +257,25 @@
         <form id="join" novalidate>
           <label class="form-label" for="email">Deine E-Mail</label>
           <input class="form-input" type="email" id="email" name="email" placeholder="name@beispiel.at" autocomplete="email" inputmode="email" spellcheck="false" required>
-          <label class="check" for="founding">
-            <input type="checkbox" id="founding" name="founding">
-            <span>Ich will einen der <b><span data-f="plaetze">100</span> Founding-Plätze</b>: <b><span data-f="preis">50</span> € einmalig</b> statt <span data-f="abo">4,99</span> €/Monat — Premium für immer, inklusive aller Funktionen, die später dazukommen. <i>Unverbindlich vormerken, Zahlungslink kommt per Mail.</i></span>
-          </label>
+          <div class="form-label" id="plan-label" style="margin-top:14px">Entweder — oder</div>
+          <div class="opts" role="radiogroup" aria-labelledby="plan-label">
+            <label class="opt on" id="opt-launch">
+              <input type="radio" name="plan" value="launch" checked>
+              <span class="opt-check" aria-hidden="true"></span>
+              <span class="opt-body">
+                <span class="opt-top"><span class="opt-title">Premium im Abo</span><span class="opt-price"><span data-f="abo">4,99</span>&nbsp;€<small>/ Monat</small></span></span>
+                <span class="opt-sub">Nach dem Launch in der App: <b>2 Wochen gratis</b>, dann <span data-f="abo">4,99</span> € im Monat, monatlich kündbar. <i>Jetzt nichts zahlen — nur Bescheid bekommen.</i></span>
+              </span>
+            </label>
+            <label class="opt" id="opt-founding">
+              <input type="radio" name="plan" value="founding">
+              <span class="opt-check" aria-hidden="true"></span>
+              <span class="opt-body">
+                <span class="opt-top"><span class="opt-title">Premium für immer</span><span class="opt-price"><span data-f="preis">50</span>&nbsp;€<small>einmalig</small></span></span>
+                <span class="opt-sub"><b>Founding-Platz</b>: einmal zahlen, nie wieder — inklusive aller Funktionen, die später dazukommen. Nur die ersten <span data-f="plaetze">100</span>, nur bis zum Launch. <i>Unverbindlich vormerken, Zahlungslink kommt per Mail.</i></span>
+              </span>
+            </label>
+          </div>
           <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
           <button class="btn btn-primary btn-block" type="submit" id="join-btn">Bescheid geben</button>
           <div class="form-err" id="join-err"></div>
@@ -399,7 +425,7 @@
         </details>
         <details>
           <summary>Was ist der Founding-Platz?<span class="plus"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span></summary>
-          <div class="ans">Einmal <span data-f="preis">50</span> € statt <span data-f="abo">4,99</span> € im Monat — und Premium gehört dir für immer. Es gibt genau <span data-f="plaetze">100</span> davon, und das Angebot endet mit dem App-Store-Launch. Danach gibt es Premium nur noch im Abo.</div>
+          <div class="ans">Einmal <span data-f="preis">50</span> € statt <span data-f="abo">4,99</span> € im Monat — und Premium gehört dir für immer. Es gibt genau <span data-f="plaetze">100</span> davon, und das Angebot endet mit dem App-Store-Launch. Danach gibt es Premium nur noch im Abo: <span data-f="abo">4,99</span> € im Monat, die ersten 2 Wochen gratis, monatlich kündbar.</div>
         </details>
         <details>
           <summary>Was heißt „für immer"?<span class="plus"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span></summary>
@@ -430,7 +456,7 @@
     <div class="wrap">
       <div class="cta-end">
         <h2>Eine Mail. Beim Launch.</h2>
-        <p>Trag dich ein — und wenn du willst, merk dir gleich einen der <span data-f="plaetze">100</span> Founding-Plätze vor.</p>
+        <p>Trag dich ein — fürs Abo mit 2 Wochen gratis, oder für einen der <span data-f="plaetze">100</span> Founding-Plätze: einmal <span data-f="preis">50</span> €, Premium für immer.</p>
         <a class="btn btn-primary btn-block" href="#signup" id="to-top">Nach oben zum Eintragen</a>
       </div>
     </div>
@@ -478,9 +504,13 @@
     var istIOS=/iPhone|iPad|iPod/i.test(ua)||iPadNeu;
     $('beta-link').href=istIOS?CONFIG.TESTFLIGHT:CONFIG.WEB;
 
-    // Founding ausverkauft → Häkchen ausblenden
+    // Entweder/oder: Auswahl markieren + Knopftext
     var ausverkauft=CONFIG.VERGEBEN>=CONFIG.PLAETZE;
-    if(ausverkauft){$('founding').checked=false;$('founding').disabled=true;$('founding').parentNode.style.display='none';}
+    function planIsFounding(){var r=document.querySelector('input[name="plan"]:checked');return !!r&&r.value==='founding'&&!ausverkauft;}
+    function syncPlan(){var os=document.querySelectorAll('.opt');for(var i=0;i<os.length;i++)os[i].classList.toggle('on',os[i].querySelector('input').checked);$('join-btn').textContent=planIsFounding()?'Founding-Platz vormerken':'Bescheid geben';}
+    var rs=document.querySelectorAll('input[name="plan"]');for(var i=0;i<rs.length;i++)rs[i].addEventListener('change',syncPlan);
+    if(ausverkauft){$('opt-founding').style.display='none';$('opt-launch').querySelector('input').checked=true;}
+    syncPlan();
     // Stripe-Link vorhanden → Erfolgsmeldung zeigt den Zahlungslink direkt
     if(CONFIG.STRIPE_LINK){var pay=$('pay-link');pay.href=CONFIG.STRIPE_LINK;pay.style.display='';var wa=$('share-wa');wa.classList.remove('btn-ink');wa.classList.add('btn-ghost');}
 
@@ -508,7 +538,7 @@
     form.addEventListener('submit',function(e){
       e.preventDefault(); err.classList.remove('show'); email.classList.remove('err');
       var v=(email.value||'').trim().toLowerCase();
-      var founding=$('founding').checked&&!ausverkauft;
+      var founding=planIsFounding();
       if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v)){email.classList.add('err');email.focus();showErr('Das schaut nicht nach einer E-Mail-Adresse aus.');return;}
       if(form.website&&form.website.value){done(v,founding);return;} // Honeypot: Bots bekommen „Erfolg", landen aber nirgends
       btn.disabled=true; var old=btn.textContent; btn.textContent='Moment …';
