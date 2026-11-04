@@ -5,8 +5,11 @@
   ▸ Datei als  preorder.html  ins Root vom Repo  tiplog-web  legen → tiplog.at/preorder
   ▸ Design = App (Papier-Look, Lila #6C5CE7, Figtree + DM Mono, Bon-Ticket wie
     Onboarding/Visitenkarte). Dark Mode folgt dem System (Farben wie App-Dark).
-  ▸ Zuerst: die Launch-Liste (E-Mail → eine Mail zum Launch). Daneben: Founding,
-    50 € einmalig für die ersten 100. Ohne Countdown — bewusst (siehe Chat vom 03.11.).
+  ▸ Ein Formular: E-Mail → eine Mail zum Launch; Häkchen = Founding-Platz vormerken
+    (50 € einmalig für die ersten 100, inkl. aller künftigen Funktionen). Kein zweiter
+    Kaufknopf, kein Countdown — bewusst (siehe Chat vom 03./04.11.).
+  ▸ Sobald STRIPE_LINK gesetzt ist, zeigt die Erfolgsmeldung nach dem Vormerken
+    zusätzlich den Knopf „Jetzt sichern" mit dem Zahlungslink.
   ▸ Das Formular schreibt direkt in die Supabase-Tabelle  waitlist  (anon, nur INSERT).
     Vorher einmal  waitlist.sql  im Supabase-SQL-Editor ausführen, sonst meldet die
     Seite „gerade nicht erreichbar" und bietet die Mail-Adresse an.
@@ -169,31 +172,14 @@
   .done p{font-size:13.5px;color:var(--text2);margin-top:6px;line-height:1.55;}
   .done .fnd{display:none;margin-top:10px;white-space:normal;text-align:left;line-height:1.4;}
   .done.fnd-on .fnd{display:inline-flex;}
+  .done .fnd-pay{margin-top:12px;}
+  .done:not(.fnd-on) .fnd-pay{display:none !important;}
   .share{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;}
   .share .btn{flex:1;}
 
   .alt{margin-top:18px;text-align:center;font-size:13.5px;color:var(--text2);line-height:1.6;}
   .alt a{color:var(--accent-l);font-weight:700;}
   .alt .small{display:block;font-size:12px;color:var(--text3);}
-
-  /* ===== Founding-Card (wie App .tip-hero) ===== */
-  .tip-hero{background:var(--hero-bg);border:1px solid var(--hero-edge);border-radius:22px;padding:20px;position:relative;overflow:hidden;box-shadow:var(--shadow-card);}
-  .tip-hero-eyebrow{font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--accent-l);display:flex;align-items:center;gap:6px;margin-bottom:8px;}
-  .tip-hero-eyebrow::before{content:'';width:16px;height:2px;background:var(--accent-l);border-radius:2px;display:block;}
-  .tip-hero-main{display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap;}
-  .tip-hero-amount{font-family:'DM Mono',monospace;font-variant-numeric:tabular-nums;font-size:50px;font-weight:500;letter-spacing:-2px;line-height:1;color:var(--text);}
-  .tip-hero-amount .komma{display:inline-block;margin:0 -.16em 0 -.14em;}
-  .tip-hero-unit{font-size:16px;color:var(--text2);font-weight:600;padding-bottom:6px;}
-  .tip-hero-sub{font-size:12px;color:var(--text2);margin-top:6px;}
-  .tip-hero .btn{margin-top:16px;}
-  .spots{margin-top:16px;padding-top:14px;border-top:1px dashed var(--border);}
-  .spots-head{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;font-weight:700;color:var(--text2);gap:10px;}
-  .spots-head .n{font-family:'DM Mono',monospace;font-variant-numeric:tabular-nums;color:var(--text);}
-  .spots-bar{height:8px;border-radius:99px;background:var(--surface3);margin-top:8px;overflow:hidden;}
-  .spots-bar i{display:block;height:100%;width:0;border-radius:99px;background:var(--accent);transition:width .9s cubic-bezier(.2,.7,.2,1);}
-  .spots.plain .spots-bar{display:none;}
-  .or{display:flex;align-items:center;gap:12px;margin:26px 0 12px;color:var(--text3);font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;}
-  .or::before,.or::after{content:'';flex:1;height:1px;background:var(--border);}
 
   /* Schritte */
   .steps{display:grid;grid-template-columns:1fr;gap:10px;}
@@ -262,7 +248,7 @@
           <input class="form-input" type="email" id="email" name="email" placeholder="name@beispiel.at" autocomplete="email" inputmode="email" spellcheck="false" required>
           <label class="check" for="founding">
             <input type="checkbox" id="founding" name="founding">
-            <span>Ich will einen der <b><span data-f="plaetze">100</span> Founding-Plätze</b> — Premium für immer, <span data-f="preis">50</span> € einmalig. <i>Unverbindlich vormerken.</i></span>
+            <span>Ich will einen der <b><span data-f="plaetze">100</span> Founding-Plätze</b>: <b><span data-f="preis">50</span> € einmalig</b> statt <span data-f="abo">4,99</span> €/Monat — Premium für immer, inklusive aller Funktionen, die später dazukommen. <i>Unverbindlich vormerken, Zahlungslink kommt per Mail.</i></span>
           </label>
           <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
           <button class="btn btn-primary btn-block" type="submit" id="join-btn">Bescheid geben</button>
@@ -273,7 +259,8 @@
           <div class="done-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
           <h3>Du stehst auf der Liste.</h3>
           <p>Wir melden uns, sobald TipLog im App Store ist.</p>
-          <span class="badge ok fnd"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Founding-Platz vorgemerkt — du bekommst den Link vor allen anderen</span>
+          <span class="badge ok fnd"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Founding-Platz vorgemerkt — den Zahlungslink bekommst du per Mail, vor allen anderen</span>
+          <a class="btn btn-primary btn-block fnd-pay" id="pay-link" href="#" rel="noopener" style="display:none">Jetzt sichern · <span data-f="preis">50</span>&nbsp;€</a>
           <div class="share">
             <a class="btn btn-ink btn-sm" id="share-wa" href="#" rel="noopener" target="_blank">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 20l1.3-4A8 8 0 1 1 8.2 19z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
@@ -286,24 +273,6 @@
 
       <p class="alt">Schon Beta-Tester:in? <a id="beta-link" href="https://app.tiplog.at" rel="noopener">Zur App →</a>
         <span class="small">iPhone über TestFlight · Android &amp; PC als Web-App</span></p>
-
-      <!-- ================= FOUNDING ================= -->
-      <div class="or" aria-hidden="true">oder gleich dabei sein</div>
-      <div class="tip-hero" id="founding-card">
-        <div class="tip-hero-eyebrow">Founding · die ersten <span data-f="plaetze">100</span></div>
-        <div class="tip-hero-main">
-          <span class="tip-hero-amount" id="preis-hero">50</span>
-          <span class="tip-hero-unit">€ · einmalig, für immer</span>
-        </div>
-        <span class="badge"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Premium für immer — statt <span data-f="abo">4,99</span> € / Monat</span></span>
-        <div class="tip-hero-sub">Gilt bis zum App-Store-Launch oder bis die <span data-f="plaetze">100</span> Plätze weg sind — was zuerst kommt. Gesamtpreis, keine USt (Kleinunternehmerregelung).</div>
-        <a class="btn btn-ink btn-block" id="buy-btn" href="#signup" rel="noopener"><span id="buy-txt">Founding-Platz vormerken</span></a>
-        <p class="btn-note" id="buy-note">Verkauf startet in Kürze. Die Launch-Liste bekommt den Zahlungslink zuerst — in der Reihenfolge der Eintragung.</p>
-        <div class="spots plain" id="spots">
-          <div class="spots-head"><span id="spots-txt">Limitiert auf 100 Plätze</span><span class="n" id="spots-n"></span></div>
-          <div class="spots-bar"><i id="spots-fill"></i></div>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -311,7 +280,7 @@
   <section class="section">
     <div class="wrap">
       <h2 class="section-title">Founding: Das bekommst du</h2>
-      <p class="section-sub">Ein Kauf, ein Konto, alles drin.</p>
+      <p class="section-sub"><span data-f="preis">50</span> € einmalig statt <span data-f="abo">4,99</span> € im Monat — nur für die ersten <span data-f="plaetze">100</span>, nur bis zum App-Store-Launch. Ein Kauf, ein Konto, alles drin.</p>
       <div class="card">
         <div class="row">
           <span class="row-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 2l2.2 4.6 5 .6-3.7 3.4 1 5L12 13.2 7.5 15.6l1-5L4.8 7.2l5-.6z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M8 21h8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></span>
@@ -323,7 +292,7 @@
         </div>
         <div class="row">
           <span class="row-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/></svg></span>
-          <div><div class="row-title">Alle künftigen Premium-Funktionen</div><div class="row-sub">Was nach dem Launch kostenpflichtig wird und was später dazukommt — bei dir ist es drin.</div></div>
+          <div><div class="row-title">Alle künftigen Funktionen inklusive</div><div class="row-sub">Jede Premium-Funktion, die nach dem Launch dazukommt — Export, neue Auswertungen, was immer wir bauen — gehört dir automatisch. Ohne Aufpreis, für immer.</div></div>
         </div>
         <div class="row">
           <span class="row-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M13 2 4 14h7l-1 8 9-12h-7z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
@@ -462,7 +431,7 @@
       <div class="cta-end">
         <h2>Eine Mail. Beim Launch.</h2>
         <p>Trag dich ein — und wenn du willst, merk dir gleich einen der <span data-f="plaetze">100</span> Founding-Plätze vor.</p>
-        <a class="btn btn-primary btn-block" href="#signup" id="to-top">Zum Formular</a>
+        <a class="btn btn-primary btn-block" href="#signup" id="to-top">Nach oben zum Eintragen</a>
       </div>
     </div>
   </section>
@@ -502,7 +471,6 @@
     function $(id){return document.getElementById(id);}
     function setAll(key,val){var els=document.querySelectorAll('[data-f="'+key+'"]');for(var i=0;i<els.length;i++)els[i].textContent=val;}
     setAll('preis',CONFIG.PREIS); setAll('abo',CONFIG.ABO_PREIS); setAll('plaetze',CONFIG.PLAETZE);
-    $('preis-hero').innerHTML=String(CONFIG.PREIS).replace(/[<>&]/g,'').replace(',','<span class="komma">,</span>');
 
     // Beta-Link: iPhone/iPad → TestFlight, Rest → Web-App (gleiche Weiche wie /get)
     var ua=navigator.userAgent||'';
@@ -510,42 +478,11 @@
     var istIOS=/iPhone|iPad|iPod/i.test(ua)||iPadNeu;
     $('beta-link').href=istIOS?CONFIG.TESTFLIGHT:CONFIG.WEB;
 
-    // Plätze
-    var frei=Math.max(0,CONFIG.PLAETZE-CONFIG.VERGEBEN), ausverkauft=frei===0;
-    if(CONFIG.VERGEBEN>0){
-      $('spots').classList.remove('plain');
-      $('spots-txt').textContent=ausverkauft?'Alle Founding-Plätze vergeben':'Noch frei';
-      $('spots-n').textContent=frei+' / '+CONFIG.PLAETZE;
-      setTimeout(function(){$('spots-fill').style.width=Math.round(100*CONFIG.VERGEBEN/CONFIG.PLAETZE)+'%';},200);
-    }else{
-      $('spots-txt').textContent='Limitiert auf '+CONFIG.PLAETZE+' Plätze';
-    }
-
-    // Founding-Button: Stripe-Link → Kauf; sonst → Checkbox setzen + zum Formular
-    var buy=$('buy-btn'), buyTxt=$('buy-txt'), buyNote=$('buy-note');
-    if(ausverkauft){
-      buy.classList.add('disabled'); buy.removeAttribute('href'); buy.setAttribute('aria-disabled','true');
-      buyTxt.textContent='Alle Founding-Plätze vergeben';
-      buyNote.textContent='Danke an alle Founding-Mitglieder. TipLog Premium gibt es nach dem Launch im Abo.';
-      $('founding').disabled=true; $('founding').parentNode.style.display='none';
-    }else if(CONFIG.STRIPE_LINK){
-      buy.href=CONFIG.STRIPE_LINK; buy.removeAttribute('id');
-      buyTxt.textContent='Founding-Platz sichern · '+CONFIG.PREIS+' €';
-      buyNote.textContent='Sichere Zahlung über Stripe · Karte, Apple Pay, Google Pay · 14 Tage Rücktrittsrecht';
-    }else{
-      buy.addEventListener('click',function(e){
-        e.preventDefault();
-        var box=$('signup');
-        if(box.classList.contains('ok')){            // schon auf der Liste → Founding nachträglich vormerken
-          var m=''; try{m=localStorage.getItem('tl_waitlist_email')||'';}catch(ex){}
-          if(m&&!$('done').classList.contains('fnd-on')){send(m,true).then(function(){done(m,true);}).catch(function(){});}
-          box.scrollIntoView({behavior:'smooth',block:'center'}); return;
-        }
-        $('founding').checked=true;
-        box.scrollIntoView({behavior:'smooth',block:'center'});
-        setTimeout(function(){$('email').focus();},450);
-      });
-    }
+    // Founding ausverkauft → Häkchen ausblenden
+    var ausverkauft=CONFIG.VERGEBEN>=CONFIG.PLAETZE;
+    if(ausverkauft){$('founding').checked=false;$('founding').disabled=true;$('founding').parentNode.style.display='none';}
+    // Stripe-Link vorhanden → Erfolgsmeldung zeigt den Zahlungslink direkt
+    if(CONFIG.STRIPE_LINK){var pay=$('pay-link');pay.href=CONFIG.STRIPE_LINK;pay.style.display='';var wa=$('share-wa');wa.classList.remove('btn-ink');wa.classList.add('btn-ghost');}
 
     // Formular → Supabase (Tabelle waitlist, anon = nur INSERT; eindeutig pro E-Mail + Quelle)
     var form=$('join'), btn=$('join-btn'), err=$('join-err'), email=$('email');
