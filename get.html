@@ -4,8 +4,9 @@
   ─────────────────────────────────────────────────────────
   ▸ Datei als  get.html  ins Root vom Repo  tiplog-web  legen.
     Cloudflare Pages liefert sie automatisch unter  tiplog.at/get  aus.
-  ▸ ZUM LAUNCH: unten in ZIEL_IOS einfach den App-Store-Link eintragen.
-    Sonst nichts ändern — die gedruckten Karten bleiben gültig.
+  ▸ SEIT 04.11.2026: alle Scans → tiplog.at/preorder (Launch-Liste + Founding).
+  ▸ ZUM LAUNCH: unten VORBESTELLUNG auf "" setzen und in ZIEL_IOS den App-Store-Link
+    eintragen — dann greift wieder die Geräte-Weiche. Die gedruckten Karten bleiben gültig.
 -->
 <html lang="de">
 <head>
@@ -16,10 +17,12 @@
 <title>TipLog laden</title>
 <script>
   // ── Ziele ────────────────────────────────────────────────
+  var VORBESTELLUNG = "https://tiplog.at/preorder";            // bis zum Launch: alle Geräte hierhin · zum Launch: "" (leer)
   var ZIEL_IOS = "https://testflight.apple.com/join/Pv9xr2w2"; // Beta · zum Launch: App-Store-URL
   var ZIEL_WEB = "https://app.tiplog.at";                      // Android, PC & Rest → PWA
   // ─────────────────────────────────────────────────────────
   (function () {
+    if (VORBESTELLUNG) { location.replace(VORBESTELLUNG); return; }
     var ua = navigator.userAgent || "";
     var iPadNeu = navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1; // iPadOS meldet sich als Mac
     var istIOS = /iPhone|iPad|iPod/i.test(ua) || iPadNeu;
@@ -66,8 +69,9 @@
       <div class="kopf">🍽️ TIPLOG</div>
       <p class="stern">* * * APP LADEN * * *</p>
       <hr>
-      <p class="frage">Automatische Weiterleitung<br>fehlgeschlagen — Gerät wählen:</p>
-      <a class="knopf primaer" href="https://testflight.apple.com/join/Pv9xr2w2">iPhone · Beta laden →</a>
+      <p class="frage">Automatische Weiterleitung<br>fehlgeschlagen — bitte wählen:</p>
+      <a class="knopf primaer" href="https://tiplog.at/preorder">Vorbestellen · beim Launch dabei →</a>
+      <a class="knopf" href="https://testflight.apple.com/join/Pv9xr2w2">iPhone · Beta laden →</a>
       <a class="knopf" href="https://app.tiplog.at">Android / PC · Web-App →</a>
       <p class="klein">Beta über Apple TestFlight (gratis)</p>
       <hr>
