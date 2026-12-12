@@ -202,7 +202,7 @@ h3{font-size:1.1875rem;font-weight:800;line-height:1.3;letter-spacing:-.01em}
 /* Formular: Felder wie in der App */
 .signup{background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:22px}
 .form-label{display:block;margin-bottom:7px;font-size:.625rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text2)}
-.form-input{width:100%;padding:14px 15px;background:var(--surface2);border:1px solid var(--border2);border-radius:13px;font-size:1.0625rem;font-weight:700;color:var(--text);outline:none;-webkit-appearance:none;appearance:none;transition:border-color .2s}
+.form-input{width:100%;padding:14px 15px;background:var(--surface2);border:1px solid var(--border2);border-radius:12px;font-size:1.0625rem;font-weight:700;color:var(--text);outline:none;-webkit-appearance:none;appearance:none;transition:border-color .2s}
 .form-input:focus{border-color:var(--accent)}
 .form-input::placeholder{color:var(--text3);font-weight:400}
 .form-input.err{border-color:var(--red)}
@@ -243,7 +243,7 @@ h3{font-size:1.1875rem;font-weight:800;line-height:1.3;letter-spacing:-.01em}
 .tooth{height:8px;background:conic-gradient(from -135deg at 50% 100%,var(--bon-paper) 90deg,#0000 0) 0 100% / 16px 8px repeat-x}
 .tooth.unten{background:conic-gradient(from 45deg at 50% 0,var(--bon-paper) 90deg,#0000 0) 0 0 / 16px 8px repeat-x}
 .ob-ticket{background:var(--bon-paper);color:var(--bon-ink);padding:26px 24px 22px;text-align:center}
-.ob-brand{font-family:'DM Mono',monospace;font-size:9.5px;letter-spacing:3px;color:var(--bon-muted);margin-bottom:14px}
+.ob-brand{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:3px;color:var(--bon-muted);margin-bottom:14px}
 .ob-title{font-family:'Fraunces',serif;font-weight:600;font-style:italic;font-size:22px;letter-spacing:-.2px;margin-bottom:6px}
 .ob-text{font-family:'DM Mono',monospace;font-size:12px;line-height:1.75;color:var(--bon-muted);text-wrap:balance}
 .ob-hr{border:0;border-top:1.5px dashed var(--bon-ink);opacity:.35;margin:14px 0}
