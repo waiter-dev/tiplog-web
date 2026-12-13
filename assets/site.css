@@ -290,4 +290,58 @@ h3{font-size:1.1875rem;font-weight:800;line-height:1.3;letter-spacing:-.01em}
 .confirm-foot{margin-top:28px;padding-top:18px;border-top:1px solid var(--border);font-size:.8125rem;color:var(--text3)}
 .confirm-foot a{text-decoration:underline;text-underline-offset:2px}
 
+/* ---------- Startseite v2 (12/2026): Text mit Substanz und echte Aufnahmen statt Baukasten-Karten ---------- */
+.kicker{font-family:'DM Mono',ui-monospace,monospace;font-size:.8125rem;font-weight:500;letter-spacing:.05em;text-transform:uppercase;color:var(--text3)}
+.home .hero-copy h1{font-size:clamp(2.75rem,1.5rem + 5.2vw,5.25rem);line-height:.98;letter-spacing:-.04em;text-wrap:balance}
+.priceline{margin-top:22px;font-size:.9375rem;color:var(--text2);max-width:36em}
+.priceline b{color:var(--text)}
+.h-xl{font-size:clamp(2rem,1.2rem + 3.4vw,3.5rem);line-height:1.02;letter-spacing:-.035em;max-width:15em;text-wrap:balance}
+.home .split h2{position:sticky;top:96px}
+.home .split a,.aside a,.who a,.qa a{color:var(--accent);font-weight:700;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+
+.outcomes{margin-top:clamp(32px,5vw,64px);counter-reset:o}
+.outcome{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);column-gap:clamp(32px,7vw,104px);align-items:end;border-top:1px solid var(--border2);padding-top:clamp(28px,4vw,52px);counter-increment:o}
+.outcome-copy{align-self:center;padding-bottom:clamp(28px,4vw,52px)}
+.outcome-copy::before{content:counter(o,decimal-leading-zero);display:block;margin-bottom:14px;font-family:'DM Mono',ui-monospace,monospace;font-size:.875rem;font-weight:500;color:var(--accent)}
+.outcome h3{font-size:clamp(1.5rem,1.15rem + 1.5vw,2.125rem);font-weight:900;letter-spacing:-.025em;line-height:1.1;max-width:15em}
+.outcome p{margin-top:14px;font-size:1.0625rem;color:var(--text2);max-width:32em}
+.outcome .window{aspect-ratio:390/470}
+.aside{border-top:1px solid var(--border2);padding-top:22px;font-size:.9375rem;color:var(--text2);max-width:46em}
+@media (max-width:860px){
+  .outcome{grid-template-columns:minmax(0,1fr)}
+  .outcome-copy{align-self:auto}
+  .outcome .window{max-width:420px;width:100%;margin-inline:auto}
+  .home .split h2{position:static}
+}
+
+.spec{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);border-bottom:1px solid var(--border)}
+.spec dt,.spec dd{border-top:1px solid var(--border);padding:15px 0}
+.spec dt{padding-top:19px;font-family:'DM Mono',ui-monospace,monospace;font-size:.8125rem;font-weight:500;letter-spacing:.05em;text-transform:uppercase;color:var(--text3)}
+.tag{display:inline-block;margin-left:6px;padding:2px 7px;border:1px solid var(--border2);border-radius:6px;font-size:.75rem;font-weight:700;color:var(--text2);vertical-align:1px}
+@media (max-width:560px){
+  .spec{grid-template-columns:minmax(0,1fr)}
+  .spec dt{padding-bottom:0}
+  .spec dd{border-top:0;padding-top:4px}
+}
+
+.cost{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(28px,6vw,88px);align-items:center}
+.ob-note{margin:-2px 0 8px;font-family:'DM Mono',monospace;font-size:11px;line-height:1.5;color:var(--bon-muted);text-align:left}
+.cost .ob-foot{margin-top:4px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(20px,3vw,40px);margin-top:26px}
+.plain{margin-top:10px;border-bottom:1px solid var(--border)}
+.plain li{border-top:1px solid var(--border);padding:11px 0;font-size:.9375rem;line-height:1.45}
+.fine{margin-top:20px;font-size:.9375rem;color:var(--text2);max-width:40em}
+.cost .cta{margin-top:24px}
+@media (max-width:860px){.cost{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.cols{grid-template-columns:minmax(0,1fr)}}
+
+.qa{border-bottom:1px solid var(--border)}
+.qa dt{border-top:1px solid var(--border);padding-top:20px;font-size:1.0625rem;font-weight:800;letter-spacing:-.01em}
+.qa dd{margin-top:6px;padding-bottom:20px;color:var(--text2);max-width:44em}
+
+.outro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:28px clamp(28px,6vw,88px);align-items:end;border-top:1px solid var(--border2);padding-top:clamp(28px,4vw,52px)}
+.outro .btn{margin-top:28px}
+.who{font-size:1.0625rem;color:var(--text2);max-width:26em}
+@media (max-width:860px){.outro{grid-template-columns:minmax(0,1fr)}}
+
 @media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}html{scroll-behavior:auto}}

@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#f2f1eb" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#17161a" media="(prefers-color-scheme: dark)">
 <title>TipLog — Trinkgeld &amp; Schichten im Blick</title>
-<meta name="description" content="TipLog erfasst Trinkgeld und Schichten in Sekunden und zeigt dir, was am Monatsende wirklich übrig bleibt — pro Schicht, pro Monat, pro Arbeitgeber. Für Kellner:innen. Gratis starten, Premium 4,99 €/Monat.">
+<meta name="description" content="Nach der Schicht Umsatz und Trinkgeld eintippen, TipLog rechnet den Rest: pro Schicht, pro Monat, pro Arbeitgeber. Für Kellner:innen. Gratis nutzbar, iPhone und Web.">
 <link rel="canonical" href="https://tiplog.at/">
 <meta property="og:title" content="TipLog — Trinkgeld & Schichten im Blick">
 <meta property="og:description" content="Der Trinkgeld- & Schicht-Tracker für Kellner:innen. Gratis starten. Premium für immer: 100 Founding-Plätze vor dem Launch.">
@@ -25,9 +25,9 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/figtree-900.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=2">
+<link rel="stylesheet" href="/assets/site.css?v=3">
 </head>
-<body>
+<body class="home">
 
 <header class="topbar">
   <div class="wrap topbar-inner">
@@ -36,9 +36,9 @@
       TipLog
     </a>
     <nav class="nav" aria-label="Hauptnavigation">
-      <a href="#features">Features</a>
+      <a href="#features">Die App</a>
       <a href="#preise">Preise</a>
-      <a href="#faq">FAQ</a>
+      <a href="#faq">Fragen</a>
     </nav>
     <a class="btn btn-primary btn-sm" href="/preorder">Pre-Order</a>
   </div>
@@ -50,18 +50,14 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow">Für Kellner:innen &amp; Service</p>
-        <h1>Jeder Cent Trinkgeld.<br>Klar im Blick.</h1>
-        <p class="lede">TipLog erfasst deine Schichten und dein Trinkgeld in Sekunden — und zeigt dir am Monatsende, was wirklich übrig bleibt. Pro Schicht, pro Monat, pro Arbeitgeber. Ohne Zettelwirtschaft.</p>
+        <p class="kicker">Trinkgeld- &amp; Schicht-Tracker · iPhone &amp; Web · Beta</p>
+        <h1>Wie viel Trinkgeld war’s diesen Monat wirklich?</h1>
+        <p class="lede">Nach der Schicht tippst du zwei Zahlen ein: Umsatz und Trinkgeld. TipLog rechnet den Rest, pro Schicht, pro Monat und pro Arbeitgeber. Dann musst du nicht mehr schätzen.</p>
         <div class="cta">
-          <a class="btn btn-primary" href="/preorder">Pre-Order · beim Launch dabei</a>
+          <a class="btn btn-primary" href="/preorder">Pre-Order</a>
           <a class="btn btn-ghost" id="beta-link" href="https://app.tiplog.at" rel="noopener">Beta testen</a>
         </div>
-        <ul class="facts">
-          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Gratis starten</li>
-          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>iPhone &amp; Web</li>
-          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Server in der EU</li>
-        </ul>
+        <p class="priceline">Eintragen ist gratis. Premium kostet nach dem Launch <b>4,99 € im Monat</b>, oder <b>50 € einmalig</b> für die ersten 100.</p>
       </div>
       <div class="window">
         <picture>
@@ -74,148 +70,150 @@
 
   <section class="section" id="features">
     <div class="wrap">
-      <div class="section-head">
-        <h2>Alles, was nach der Schicht zählt</h2>
-        <p class="sub">Erfasse Trinkgeld in Sekunden und behalte den Überblick — Schicht für Schicht, Monat für Monat.</p>
-      </div>
-      <div class="shots">
-        <figure class="shot">
+      <h2 class="h-xl">Nach ein paar Wochen weißt du drei Dinge.</h2>
+      <ol class="outcomes">
+        <li class="outcome">
+          <div class="outcome-copy">
+            <h3>Was du wirklich verdienst.</h3>
+            <p>Datum, Umsatz, Trinkgeld, speichern. Tip-Quote und Durchschnitt pro Schicht rechnet die App aus dem, was du eingetragen hast, nicht aus einer Schätzung.</p>
+          </div>
           <div class="window">
             <picture>
               <source srcset="/assets/app/eintragen-dunkel.webp" media="(prefers-color-scheme: dark)">
               <img src="/assets/app/eintragen-hell.webp" width="780" height="940" loading="lazy" alt="Eintragen in der App: Datum, Umsatz und Trinkgeld, darunter der Knopf Speichern.">
             </picture>
           </div>
-          <figcaption>
-            <h3>Schicht in Sekunden</h3>
-            <p>Umsatz und Trinkgeld eintragen, fertig. Tip-Quote und Ø pro Schicht rechnet TipLog — und erinnert dich nach der Schicht, wenn du willst.</p>
-          </figcaption>
-        </figure>
-        <figure class="shot">
+        </li>
+        <li class="outcome">
+          <div class="outcome-copy">
+            <h3>Welche Tage und Monate gut laufen.</h3>
+            <p>Jeder Monat mit Plus oder Minus zum Vormonat, dem besten und dem schwächsten Tag und dem Tagesverlauf als Balken. Zwei Monate kannst du direkt nebeneinanderlegen.</p>
+          </div>
           <div class="window">
             <picture>
               <source srcset="/assets/app/monate-dunkel.webp" media="(prefers-color-scheme: dark)">
               <img src="/assets/app/monate-hell.webp" width="780" height="940" loading="lazy" alt="Monatsvergleich in der App: jede Monatskarte zeigt Schichten, Trinkgeld, Umsatz und den Unterschied zum Vormonat. Die Beträge sind unkenntlich gemacht.">
             </picture>
           </div>
-          <figcaption>
-            <h3>Monate vergleichen</h3>
-            <p>Plus/Minus zum Vormonat, bester und schwächster Tag, Tagesverlauf als Chart — pro Monat auf einen Blick.</p>
-          </figcaption>
-        </figure>
-        <figure class="shot">
+        </li>
+        <li class="outcome">
+          <div class="outcome-copy">
+            <h3>Was jede Stelle gebracht hat.</h3>
+            <p>Jeder Arbeitgeber bekommt seine eigene Bilanz aus Schichten, Trinkgeld und Durchschnitt. Nach einem Jobwechsel bleibt die alte stehen, und der Verlauf lässt sich nach Zeitraum und Arbeitgeber filtern.</p>
+          </div>
           <div class="window">
             <picture>
               <source srcset="/assets/app/verlauf-dunkel.webp" media="(prefers-color-scheme: dark)">
               <img src="/assets/app/verlauf-hell.webp" width="780" height="940" loading="lazy" alt="Verlauf in der App: Filter nach Zeitraum und die einzelnen Schichten mit Datum, Umsatz und Trinkgeld. Die Beträge sind unkenntlich gemacht.">
             </picture>
           </div>
-          <figcaption>
-            <h3>Verlauf, der stimmt</h3>
-            <p>Jede Schicht mit Datum, Umsatz und Trinkgeld in deiner Historie — filterbar nach Zeitraum und Arbeitgeber, löschen mit Rückgängig.</p>
-          </figcaption>
-        </figure>
+        </li>
+      </ol>
+      <p class="aside">Die Beträge auf den Bildern sind absichtlich unkenntlich. Die Aufnahmen stammen aus der echten App, aber was jemand im Service verdient, geht nur die Person selbst etwas an.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <h2>Was sonst drin ist</h2>
+      <dl class="spec">
+        <dt>Geräte</dt><dd>iPhone-App, dazu die Web-App für Android und PC</dd>
+        <dt>Konto</dt><dd>E-Mail, Google oder Apple. Ein Konto, auf allen Geräten derselbe Stand</dd>
+        <dt>Erinnerung</dt><dd>Nach der Schicht, mit eigener Uhrzeit pro Wochentag <span class="tag">Premium</span></dd>
+        <dt>Ansicht</dt><dd>Hell und dunkel</dd>
+        <dt>Sprache</dt><dd>Deutsch und Englisch</dd>
+        <dt>Löschen</dt><dd>Einzelne Schichten mit Rückgängig, das ganze Konto samt Daten direkt in der App</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" id="preise">
+    <div class="wrap cost">
+      <div class="bon-stage">
+        <div class="bon">
+          <div class="tooth"></div>
+          <div class="ob-ticket">
+            <div class="ob-brand">TIPLOG · WIEN</div>
+            <div class="ob-line sum"><span class="k">Gratis</span><span class="v">0,00 €</span></div>
+            <p class="ob-note">ohne Ablaufdatum</p>
+            <div class="ob-line sum"><span class="k">Premium, Monat</span><span class="v">4,99 €</span></div>
+            <div class="ob-line sum"><span class="k">Premium, Jahr</span><span class="v">42,00 €</span></div>
+            <p class="ob-note">14 Tage gratis, ohne Zahlungsdaten</p>
+            <hr class="ob-hr">
+            <div class="ob-line sum"><span class="k">Founding, einmalig</span><span class="v">50,00 €</span></div>
+            <p class="ob-note">Premium für immer · 100 Plätze · nur vor dem Launch</p>
+            <hr class="ob-hr">
+            <div class="ob-foot">Trinkgeld behältst du</div>
+          </div>
+          <div class="tooth unten"></div>
+        </div>
       </div>
-      <div class="factgrid">
-        <div class="fact">
-          <h3>Arbeitgeber-Bilanz</h3>
-          <p>Jobwechsel? Jede Stelle bekommt ihre eigene Bilanz: Schichten, Trinkgeld, Ø — sauber getrennt, auch rückwirkend.</p>
+      <div class="cost-copy">
+        <h2>Was es kostet</h2>
+        <div class="cols">
+          <div>
+            <h3>Gratis</h3>
+            <ul class="plain">
+              <li>Schichten und Trinkgeld eintragen</li>
+              <li>Startseite mit dem laufenden Monat</li>
+              <li>Verlauf der letzten 30 Tage</li>
+              <li>Ein Arbeitgeber</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Premium</h3>
+            <ul class="plain">
+              <li>Monatsvergleich und Monats-Details</li>
+              <li>Verlauf und Chart ohne Zeitgrenze</li>
+              <li>Mehrere Arbeitgeber</li>
+              <li>Erinnerung nach der Schicht</li>
+            </ul>
+          </div>
         </div>
-        <div class="fact">
-          <h3>Ein Konto, alle Geräte</h3>
-          <p>iPhone und Web synchron, Daten auf Servern in der EU. Handy weg? Deine Schichten bleiben.</p>
-        </div>
-        <div class="fact">
-          <h3>Hell &amp; dunkel, DE &amp; EN</h3>
-          <p>Papier-Look am Tag, dunkel am Abend. Deutsch oder Englisch — du entscheidest, die App merkt es sich.</p>
+        <p class="fine">Wer sich registriert, hat 14 Tage Premium. Danach läuft Gratis weiter, abgebucht wird nichts von selbst. Kaufen kann man Premium erst, wenn die App im App Store ist.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="/preorder">Founding-Platz vormerken</a>
+          <a class="btn btn-ghost" id="beta-link-2" href="https://app.tiplog.at" rel="noopener">Beta testen</a>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section" id="preise">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>Gratis starten. Upgraden, wenn du willst.</h2>
-        <p class="sub">Die Basis-Erfassung kostet nichts. Für erweiterte Auswertungen gibt's Premium — zwei Wochen gratis zum Testen.</p>
-      </div>
-      <div class="plans">
-        <article class="plan">
-          <div class="plan-top"><p class="eyebrow">Gratis</p></div>
-          <div class="plan-price"><span class="amount">0<span class="cur">€</span></span><span class="unit">für immer</span></div>
-          <p class="plan-sub">Alles, um sofort loszulegen.</p>
-          <ul class="ticks">
-            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Trinkgeld &amp; Schichten erfassen</li>
-            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Verlauf &amp; Basis-Statistik</li>
-            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Konto &amp; Sync auf allen Geräten</li>
-          </ul>
-          <a class="btn btn-ghost btn-block" id="beta-link-2" href="https://app.tiplog.at" rel="noopener">Beta testen</a>
-        </article>
-        <article class="plan">
-          <div class="plan-top"><p class="eyebrow">Premium</p><span class="badge badge-live">Nach dem Launch</span></div>
-          <div class="plan-price"><span class="amount">4,99<span class="cur">€</span></span><span class="unit">/ Monat</span></div>
-          <p class="plan-sub">2 Wochen gratis testen · monatlich kündbar.</p>
-          <ul class="ticks">
-            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span><b>Alles aus Gratis</b>, plus:</span></li>
-            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Erweiterte Auswertungen &amp; Monatsvergleich</li>
-            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Alle künftigen Premium-Funktionen</li>
-          </ul>
-          <a class="btn btn-ghost btn-block" href="/preorder">Beim Launch Bescheid geben</a>
-        </article>
-        <article class="plan">
-          <div class="plan-top"><p class="eyebrow">Founding</p><span class="badge badge-best">Nur die ersten 100</span></div>
-          <div class="plan-price"><span class="amount">50<span class="cur">€</span></span><span class="unit">einmalig</span></div>
-          <p class="plan-sub">Premium für immer · nur die ersten 100.</p>
-          <ul class="ticks">
-            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Premium für immer, kein Abo</li>
-            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Gilt in App und Web</li>
-            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Bis zum Launch oder bis die 100 weg sind</li>
-          </ul>
-          <a class="btn btn-primary btn-block" href="/preorder">Founding-Platz vormerken</a>
-        </article>
-      </div>
+  <section class="section">
+    <div class="wrap split">
+      <h2>Wo TipLog gerade steht</h2>
+      <dl class="spec">
+        <dt>Jetzt</dt><dd>Beta. Am iPhone über TestFlight, auf allen anderen Geräten über <a href="https://app.tiplog.at" rel="noopener">app.tiplog.at</a></dd>
+        <dt>Als Nächstes</dt><dd>App Store. Ein Datum gibt es noch nicht. Wer auf der <a href="/preorder">Pre-Order-Liste</a> steht, bekommt eine Mail</dd>
+        <dt>Später</dt><dd>Eine eigene Android-App. Bis dahin läuft dort die Web-App</dd>
+      </dl>
     </div>
   </section>
 
   <section class="section" id="faq">
     <div class="wrap split">
-      <div>
-        <h2>Gut zu wissen</h2>
-        <p class="sub">Die kurzen Antworten. Für alles andere: <a href="mailto:info@tiplog.at">info@tiplog.at</a></p>
-      </div>
-      <div class="faq">
-        <details>
-          <summary>Brauche ich ein Konto?<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
-          <div class="answer">Ja, ein kostenloses — mit E-Mail, Google oder Apple. Dafür sind deine Schichten auf allen Geräten da und gehen nicht verloren, wenn das Handy weg ist.</div>
-        </details>
-        <details>
-          <summary>Auf welchen Geräten läuft TipLog?<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
-          <div class="answer">Als iPhone-App (jetzt in der TestFlight-Beta, nach dem Launch im App Store) und als Web-App unter <a href="https://app.tiplog.at" rel="noopener">app.tiplog.at</a> — auch auf Android und am PC, installierbar auf dem Homescreen.</div>
-        </details>
-        <details>
-          <summary>Was kostet Premium, und kann ich kündigen?<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
-          <div class="answer">Nach dem Launch 4,99 € im Monat, die ersten zwei Wochen gratis. Monatlich kündbar — danach läuft die Gratis-Version weiter, deine Daten bleiben. Wer nie ein Abo will: 100 Founding-Plätze mit Premium für immer, 50 € einmalig.</div>
-        </details>
-        <details>
-          <summary>Was ist ein Founding-Platz?<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
-          <div class="answer">Einmal 50 € — und Premium gehört dir für immer, in App und Web, inklusive allem, was später dazukommt. Es gibt genau 100 Plätze, das Angebot endet mit dem App-Store-Launch. <a href="/preorder">Alles dazu auf der Pre-Order-Seite.</a></div>
-        </details>
-        <details>
-          <summary>Wo liegen meine Daten?<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
-          <div class="answer">Auf Servern in der EU (Frankfurt), verschlüsselt übertragen, nur du siehst sie. Konto löschen geht in der App mit einem Tipp — samt allen Daten. Details in der <a href="/datenschutz-app.html">Datenschutzerklärung</a>.</div>
-        </details>
-      </div>
+      <h2>Fragen</h2>
+      <dl class="qa">
+        <dt>Brauche ich ein Konto?</dt>
+        <dd>Ja, ein kostenloses, mit E-Mail, Google oder Apple. Dafür sind deine Schichten auf allen Geräten da und gehen nicht verloren, wenn das Handy weg ist.</dd>
+        <dt>Kann ich Premium kündigen?</dt>
+        <dd>Ja, monatlich. Danach läuft die Gratis-Version weiter und deine Einträge bleiben. Vor dem Ende der 14 Testtage erinnert dich die App zweimal.</dd>
+        <dt>Was ist ein Founding-Platz?</dt>
+        <dd>Einmal 50 €, und Premium gehört dir für immer, in App und Web, mit allem, was später dazukommt. Es gibt 100 Plätze, und das Angebot endet mit dem App-Store-Launch. <a href="/preorder">Mehr auf der Pre-Order-Seite.</a></dd>
+        <dt>Wo liegen meine Daten?</dt>
+        <dd>Auf Servern in Frankfurt, verschlüsselt übertragen. Andere Nutzer:innen sehen deine Einträge nicht, und dein Konto kannst du samt allen Daten in der App löschen. Details stehen in der <a href="/datenschutz-app.html">Datenschutzerklärung</a>.</dd>
+      </dl>
     </div>
   </section>
 
-  <section class="section" aria-label="Founding">
+  <section class="section" aria-label="Kontakt und Pre-Order">
     <div class="wrap">
-      <div class="closing">
-        <div class="closing-copy">
-          <h2>Einmal zahlen. Für immer Premium.</h2>
-          <p>Vor dem App-Store-Launch gibt es 100 Founding-Plätze: 50 € einmalig statt 4,99 € im Monat — und alles, was später dazukommt, ist drin. Trag dich ein, du bekommst den Link als Erste:r.</p>
+      <div class="outro">
+        <div>
+          <h2 class="h-xl">Eine Mail, wenn TipLog im App Store ist.</h2>
+          <a class="btn btn-primary" href="/preorder">Zum Pre-Order</a>
         </div>
-        <a class="btn btn-primary" href="/preorder">Zum Pre-Order</a>
+        <p class="who">TipLog baut eine Person: Oleg Egorov aus Wien, selbst im Service. Fragen und Kritik landen direkt bei mir, unter <a href="mailto:info@tiplog.at">info@tiplog.at</a>.</p>
       </div>
     </div>
   </section>
@@ -225,14 +223,14 @@
 <footer class="footer">
   <div class="wrap footer-inner">
     <div class="footer-links">
-      <a href="#features">Features</a>
+      <a href="#features">Die App</a>
       <a href="#preise">Preise</a>
       <a href="/preorder">Pre-Order</a>
       <a href="https://app.tiplog.at" rel="noopener">Web-App</a>
       <a href="/datenschutz.html">Datenschutz</a>
       <a href="/impressum.html">Impressum</a>
     </div>
-    <div class="footer-note">© 2026 TipLog · Oleg Egorov, Wien · Made in Vienna</div>
+    <div class="footer-note">© 2026 TipLog · Oleg Egorov, Wien</div>
   </div>
 </footer>
 
