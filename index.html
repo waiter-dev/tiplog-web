@@ -25,7 +25,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/figtree-900.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=3">
+<link rel="stylesheet" href="/assets/site.css?v=4">
 </head>
 <body class="home">
 
@@ -128,53 +128,46 @@
   </section>
 
   <section class="section" id="preise">
-    <div class="wrap cost">
-      <div class="bon-stage">
-        <div class="bon">
-          <div class="tooth"></div>
-          <div class="ob-ticket">
-            <div class="ob-brand">TIPLOG PREISLISTE</div>
-            <div class="ob-line sum"><span class="k">Gratis</span><span class="v">0,00 €</span></div>
-            <p class="ob-note">ohne Ablaufdatum</p>
-            <div class="ob-line sum"><span class="k">Premium, Monat</span><span class="v">4,99 €</span></div>
-            <div class="ob-line sum"><span class="k">Premium, Jahr</span><span class="v">42,00 €</span></div>
-            <p class="ob-note">14 Tage gratis, ohne Zahlungsdaten</p>
-            <hr class="ob-hr">
-            <div class="ob-line sum"><span class="k">Founding, einmalig</span><span class="v">50,00 €</span></div>
-            <p class="ob-note">Premium für immer. 100 Plätze, nur vor dem Launch</p>
-            <hr class="ob-hr">
-            <div class="ob-foot">Trinkgeld behältst du</div>
-          </div>
-          <div class="tooth unten"></div>
+    <div class="wrap">
+      <h2 class="h-xl">Was es kostet</h2>
+      <div class="tiers">
+        <div class="tier">
+          <h3>Gratis</h3>
+          <p class="tier-price"><span class="amount">0 €</span></p>
+          <p class="tier-sub">Ohne Ablaufdatum.</p>
+          <ul class="plain">
+            <li>Schichten und Trinkgeld eintragen</li>
+            <li>Startseite mit dem laufenden Monat</li>
+            <li>Verlauf der letzten 30 Tage</li>
+            <li>Ein Arbeitgeber</li>
+          </ul>
+        </div>
+        <div class="tier">
+          <h3>Premium</h3>
+          <p class="tier-price"><span class="amount">4,99 €</span><span class="unit">im Monat</span></p>
+          <p class="tier-sub">Oder 42 € im Jahr. 14 Tage gratis, ohne Zahlungsdaten.</p>
+          <ul class="plain">
+            <li>Monatsvergleich und Monats-Details</li>
+            <li>Verlauf und Chart ohne Zeitgrenze</li>
+            <li>Mehrere Arbeitgeber</li>
+            <li>Erinnerung nach der Schicht</li>
+          </ul>
+        </div>
+        <div class="tier">
+          <h3>Founding</h3>
+          <p class="tier-price"><span class="amount">50 €</span><span class="unit">einmalig</span></p>
+          <p class="tier-sub">100 Plätze, nur vor dem Launch.</p>
+          <ul class="plain">
+            <li>Premium für immer, kein Abo</li>
+            <li>Gilt in App und Web</li>
+            <li>Alles, was später dazukommt</li>
+          </ul>
         </div>
       </div>
-      <div class="cost-copy">
-        <h2>Was es kostet</h2>
-        <div class="cols">
-          <div>
-            <h3>Gratis</h3>
-            <ul class="plain">
-              <li>Schichten und Trinkgeld eintragen</li>
-              <li>Startseite mit dem laufenden Monat</li>
-              <li>Verlauf der letzten 30 Tage</li>
-              <li>Ein Arbeitgeber</li>
-            </ul>
-          </div>
-          <div>
-            <h3>Premium</h3>
-            <ul class="plain">
-              <li>Monatsvergleich und Monats-Details</li>
-              <li>Verlauf und Chart ohne Zeitgrenze</li>
-              <li>Mehrere Arbeitgeber</li>
-              <li>Erinnerung nach der Schicht</li>
-            </ul>
-          </div>
-        </div>
-        <p class="fine">Wer sich registriert, hat 14 Tage Premium. Danach läuft Gratis weiter, abgebucht wird nichts von selbst. Kaufen kann man Premium erst, wenn die App im App Store ist.</p>
-        <div class="cta">
-          <a class="btn btn-primary" href="/preorder">Founding-Platz vormerken</a>
-          <a class="btn btn-ghost" id="beta-link-2" href="https://app.tiplog.at" rel="noopener">Beta testen</a>
-        </div>
+      <p class="fine">Wer sich registriert, hat 14 Tage Premium. Danach läuft Gratis weiter, abgebucht wird nichts von selbst. Kaufen kann man Premium erst, wenn die App im App Store ist.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="/preorder">Founding-Platz vormerken</a>
+        <a class="btn btn-ghost" id="beta-link-2" href="https://app.tiplog.at" rel="noopener">Beta testen</a>
       </div>
     </div>
   </section>
