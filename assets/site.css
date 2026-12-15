@@ -324,17 +324,18 @@ h3{font-size:1.1875rem;font-weight:800;line-height:1.3;letter-spacing:-.01em}
   .spec dd{border-top:0;padding-top:4px}
 }
 
-.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(20px,3vw,40px);margin-top:clamp(28px,4vw,52px)}
-.tier{border-top:1px solid var(--border2);padding-top:22px}
-.tier-price{display:flex;align-items:flex-end;gap:8px;margin-top:12px}
-.tier-price .amount{font-size:2.75rem}
-.tier-price .unit{padding-bottom:5px;font-size:.9375rem;font-weight:600;color:var(--text2)}
-.tier-sub{margin-top:8px;font-size:.9375rem;color:var(--text2);min-height:3em}
+.prices{margin-top:clamp(24px,3.4vw,40px);border-bottom:1px solid var(--border2)}
+.price-row{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr) auto;gap:6px 28px;align-items:baseline;border-top:1px solid var(--border2);padding:22px 0}
+.price-row h3{font-size:1.375rem;font-weight:900;letter-spacing:-.02em}
+.price-row p{color:var(--text2);font-size:.9375rem;line-height:1.5;max-width:34em}
+.price-amt{text-align:right}
+.price-amt .amount{font-size:1.75rem}
+.price-amt .unit{display:block;margin-top:6px;font-size:.8125rem;font-weight:600;color:var(--text3)}
 .plain{margin-top:14px;border-bottom:1px solid var(--border)}
 .plain li{border-top:1px solid var(--border);padding:11px 0;font-size:.9375rem;line-height:1.45}
 .fine{margin-top:26px;font-size:.9375rem;color:var(--text2);max-width:40em}
 #preise .cta{margin-top:24px}
-@media (max-width:860px){.tiers{grid-template-columns:minmax(0,1fr)}.tier-sub{min-height:0}}
+@media (max-width:700px){.price-row{grid-template-columns:minmax(0,1fr) auto}.price-row p{grid-column:1 / -1;grid-row:2}}
 
 .qa{border-bottom:1px solid var(--border)}
 .qa dt{border-top:1px solid var(--border);padding-top:20px;font-size:1.0625rem;font-weight:800;letter-spacing:-.01em}
